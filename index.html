@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FSN SLAY 2026 — Главная премия года</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter, Orbitron, Russo One -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Russo+One&display=swap" rel="stylesheet" />
@@ -32,35 +30,28 @@
       overflow-x: hidden;
     }
 
-    /* Custom slim amber scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #070302; }
     ::-webkit-scrollbar-thumb {
       background: linear-gradient(180deg, #ff9922, #a81c04);
       border-radius: 9999px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: linear-gradient(180deg, #ffbb44, #ff4400);
-    }
 
     .font-slay {
       font-family: 'Orbitron', 'Russo One', sans-serif;
       letter-spacing: 0.04em;
     }
-
     .font-display {
       font-family: 'Russo One', 'Orbitron', sans-serif;
       letter-spacing: 0.06em;
     }
 
-    /* Hero Sunset "Digital Nature" Gradient */
     .slay-hero-bg {
       background:
         radial-gradient(ellipse 68% 58% at 50% 46%, rgba(255, 136, 0, 0.94) 0%, rgba(255, 80, 0, 0.68) 26%, rgba(162, 34, 22, 0.56) 50%, rgba(44, 12, 54, 0.92) 76%, #050303 100%),
         linear-gradient(180deg, #1d082d 0%, #451218 28%, #a63208 56%, #050303 100%);
     }
 
-    /* Orange gradient heading */
     .text-slay-orange {
       background: linear-gradient(180deg, #ffc46b 0%, #ff6a00 58%, #c92e00 100%);
       -webkit-background-clip: text;
@@ -68,7 +59,6 @@
       filter: drop-shadow(0 0 18px rgba(255, 90, 0, 0.35));
     }
 
-    /* Brand capsule [FSN ●] */
     .brand-capsule {
       border: 2px solid var(--accent);
       background: rgba(8, 4, 3, 0.92);
@@ -91,7 +81,6 @@
       text-shadow: 0 8px 36px rgba(255, 95, 0, 0.65), 0 0 18px rgba(255, 255, 255, 0.35);
     }
 
-    /* Floating right CTA ("ПРЕДЛОЖИТЬ" like "КУПИТЬ БИЛЕТ") */
     .floating-ticket-btn {
       background: rgba(14, 7, 4, 0.88);
       border: 1px solid rgba(255, 95, 0, 0.68);
@@ -103,11 +92,9 @@
     .floating-ticket-btn:hover {
       background: rgba(45, 16, 4, 0.96);
       border-color: #ff9933;
-      box-shadow: -8px 0 32px rgba(255, 100, 0, 0.52);
       padding-right: 1.5rem;
     }
 
-    /* Obsidian Glass Cards */
     .obsidian-card {
       background: linear-gradient(165deg, rgba(22, 10, 6, 0.92) 0%, rgba(7, 3, 2, 0.97) 100%);
       border: 1px solid rgba(255, 95, 0, 0.32);
@@ -137,17 +124,11 @@
       box-shadow: 0 0 32px rgba(255, 110, 0, 0.75);
     }
 
-    /* Carousel Angular Arrows */
     .carousel-arrow {
       clip-path: polygon(25% 0%, 100% 0%, 75% 50%, 100% 100%, 25% 100%, 0% 50%);
       background: linear-gradient(135deg, #ff4d00 0%, #800b00 100%);
       border: 1px solid #ff9944;
-      box-shadow: 0 0 16px rgba(255, 65, 0, 0.45);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .carousel-arrow:hover {
-      transform: scale(1.1);
-      box-shadow: 0 0 24px rgba(255, 110, 0, 0.85);
+      transition: transform 0.2s ease;
     }
     .carousel-arrow-right {
       clip-path: polygon(0% 0%, 75% 0%, 100% 50%, 75% 100%, 0% 100%, 25% 50%);
@@ -158,7 +139,6 @@
       border-image: linear-gradient(90deg, rgba(255, 85, 0, 0.08) 0%, rgba(255, 110, 0, 0.85) 50%, rgba(255, 85, 0, 0.08) 100%) 1;
     }
 
-    /* Preloader Rings */
     .preloader-aura {
       background: radial-gradient(circle at center, rgba(255, 95, 0, 0.28) 0%, rgba(128, 22, 116, 0.2) 38%, rgba(0, 0, 0, 0) 72%);
     }
@@ -169,7 +149,6 @@
     #preloader { transition: opacity 0.6s ease, transform 0.6s ease; }
     #preloader.preloader-hidden { opacity: 0; transform: scale(1.06); pointer-events: none; }
 
-    /* Floating Animations */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-10px); }
@@ -185,7 +164,7 @@
     }
     .ember {
       position: absolute; width: 3px; height: 3px; border-radius: 50%;
-      background: #ffaa33; box-shadow: 0 0 8px #ff6600, 0 0 14px #ffaa00;
+      background: #ffaa33; box-shadow: 0 0 8px #ff6600;
       pointer-events: none; animation: floatEmber linear infinite;
     }
 
@@ -198,20 +177,18 @@
     }
     .shake { animation: shake 0.38s ease-in-out; }
 
-    /* Featured Crown Glow */
     .crown-glow {
       filter: drop-shadow(0 0 28px rgba(255, 68, 0, 0.55)) drop-shadow(0 12px 30px rgba(0, 0, 0, 0.9));
       transition: transform 0.35s ease, filter 0.35s ease;
     }
     .crown-card:hover .crown-glow {
       transform: translateY(-8px) scale(1.04);
-      filter: drop-shadow(0 0 42px rgba(255, 110, 0, 0.85)) drop-shadow(0 16px 36px rgba(0, 0, 0, 0.95));
+      filter: drop-shadow(0 0 42px rgba(255, 110, 0, 0.85));
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#050303] text-white relative">
 
-  <!-- Global SVG Gradients for 3D Ruby/Amber Crystals -->
   <svg width="0" height="0" class="absolute pointer-events-none">
     <defs>
       <linearGradient id="rubyCrystal" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -220,22 +197,10 @@
         <stop offset="65%" stop-color="#c91d08" />
         <stop offset="100%" stop-color="#400401" />
       </linearGradient>
-      <linearGradient id="crimsonDeep" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#ff4d1a" />
-        <stop offset="50%" stop-color="#9e0e06" />
-        <stop offset="100%" stop-color="#2b0301" />
-      </linearGradient>
       <linearGradient id="amberFacet" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#fff4bf" />
         <stop offset="40%" stop-color="#ff8c00" />
         <stop offset="100%" stop-color="#7a1503" />
-      </linearGradient>
-      <linearGradient id="goldBase" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#6b1a02" />
-        <stop offset="30%" stop-color="#ff8800" />
-        <stop offset="50%" stop-color="#ffd966" />
-        <stop offset="70%" stop-color="#ff6600" />
-        <stop offset="100%" stop-color="#4d0d02" />
       </linearGradient>
       <linearGradient id="darkShard" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#ff4d00" />
@@ -249,61 +214,38 @@
     </defs>
   </svg>
 
-  <!-- ==========================================
-       FLOATING EDGE DECOR ("DIGITAL NATURE" ROCKS)
-       ========================================== -->
+  <!-- EDGE ROCKS -->
   <div class="hidden lg:block fixed inset-0 pointer-events-none z-10 overflow-hidden">
-    <!-- Far Left Edge Rock & Glowing Crystal Cluster -->
     <div class="absolute -left-16 top-[28%] w-56 h-80 float-slow opacity-90 blur-[1.2px]">
       <svg viewBox="0 0 220 320" class="w-full h-full">
         <path d="M0,20 L65,55 L95,120 L145,165 L120,235 L75,285 L0,310 Z" fill="#120604" stroke="#3d1409" stroke-width="1.5" />
         <polygon points="48,110 88,65 110,132 72,158" fill="url(#pinkCrystal)" opacity="0.9" />
         <polygon points="72,158 128,125 138,162 84,185" fill="url(#rubyCrystal)" opacity="0.92" />
-        <polygon points="32,165 62,140 70,192 28,198" fill="url(#amberFacet)" opacity="0.85" />
-        <circle cx="96" cy="95" r="24" fill="#ff3366" opacity="0.18" />
-        <circle cx="110" cy="145" r="30" fill="#ff6600" opacity="0.2" />
       </svg>
     </div>
-
-    <!-- Far Right Edge Rock & Glowing Crystal Cluster -->
     <div class="absolute -right-16 top-[56%] w-56 h-80 float-slow-delayed opacity-85 blur-[1.6px]">
       <svg viewBox="0 0 220 320" class="w-full h-full">
         <path d="M220,10 L145,50 L110,115 L75,180 L105,250 L160,300 L220,315 Z" fill="#100503" stroke="#3b1207" stroke-width="1.5" />
         <polygon points="150,120 112,72 96,138 134,162" fill="url(#rubyCrystal)" opacity="0.9" />
         <polygon points="134,162 84,145 78,186 128,196" fill="url(#amberFacet)" opacity="0.88" />
-        <polygon points="168,185 136,166 130,218 175,222" fill="url(#pinkCrystal)" opacity="0.82" />
-        <circle cx="112" cy="142" r="30" fill="#ff5500" opacity="0.2" />
       </svg>
     </div>
   </div>
 
-  <!-- ==========================================
-       PRELOADER
-       ========================================== -->
+  <!-- PRELOADER -->
   <div id="preloader" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#050303]">
     <div class="preloader-aura pointer-events-none absolute w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] rounded-full blur-2xl"></div>
     <div class="relative w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] flex items-center justify-center">
       <svg viewBox="0 0 400 400" class="w-full h-full absolute inset-0">
         <g class="preloader-ring-outer">
           <polygon points="182,36 208,26 226,44 214,62 186,58" fill="#1a0906" stroke="#4d180a" stroke-width="1.2" />
-          <polygon points="248,48 266,34 260,64 244,68" fill="url(#rubyCrystal)" stroke="#ffaa44" stroke-width="0.8" />
-          <polygon points="274,64 316,58 334,88 310,112 276,94" fill="#140705" stroke="#5e210d" stroke-width="1.2" />
-          <polygon points="340,128 368,142 356,174 330,158" fill="#1c0805" stroke="#4a1408" />
-          <polygon points="348,196 376,204 358,224 342,212" fill="url(#amberFacet)" stroke="#ffe080" stroke-width="0.8" />
-          <polygon points="322,248 362,256 352,298 308,290 302,262" fill="#160604" stroke="#631b0b" stroke-width="1.2" />
-          <polygon points="254,328 282,338 268,360 242,348" fill="#1e0a06" stroke="#4d1709" />
-          <polygon points="188,342 222,338 232,364 196,372 178,356" fill="#170705" stroke="#5c1a0a" stroke-width="1.2" />
-          <polygon points="132,324 156,312 148,346 126,340" fill="url(#rubyCrystal)" stroke="#ff9933" stroke-width="0.8" />
-          <polygon points="62,258 98,252 108,288 74,300 54,280" fill="#150604" stroke="#4d1709" stroke-width="1.2" />
-          <polygon points="40,192 64,174 72,214 48,224" fill="url(#amberFacet)" stroke="#ffcc66" stroke-width="0.8" />
-          <polygon points="56,120 96,112 112,142 84,158 58,144" fill="#1b0805" stroke="#5a1e0c" stroke-width="1.2" />
-          <polygon points="122,56 154,48 164,74 132,82" fill="url(#rubyCrystal)" stroke="#ffd280" stroke-width="0.8" />
-          <circle cx="165" cy="40" r="2.2" fill="#ffaa33" />
-          <circle cx="332" cy="112" r="2.5" fill="#ff5500" />
-          <circle cx="348" cy="240" r="2" fill="#ffbb55" />
-          <circle cx="238" cy="356" r="2.4" fill="#ff6600" />
-          <circle cx="102" cy="316" r="2" fill="#ff9933" />
-          <circle cx="48" cy="158" r="2.2" fill="#ff4400" />
+          <polygon points="248,48 266,34 260,64 244,68" fill="url(#rubyCrystal)" />
+          <polygon points="274,64 316,58 334,88 310,112 276,94" fill="#140705" stroke="#5e210d" />
+          <polygon points="348,196 376,204 358,224 342,212" fill="url(#amberFacet)" />
+          <polygon points="322,248 362,256 352,298 308,290 302,262" fill="#160604" stroke="#631b0b" />
+          <polygon points="132,324 156,312 148,346 126,340" fill="url(#rubyCrystal)" />
+          <polygon points="40,192 64,174 72,214 48,224" fill="url(#amberFacet)" />
+          <polygon points="122,56 154,48 164,74 132,82" fill="url(#rubyCrystal)" />
         </g>
         <g class="preloader-ring-inner" opacity="0.88">
           <polygon points="196,74 206,62 212,78 202,86" fill="url(#rubyCrystal)" />
@@ -311,16 +253,12 @@
           <polygon points="274,284 290,278 282,298 268,292" fill="url(#amberFacet)" />
           <polygon points="134,274 120,286 116,266 130,262" fill="#ff3300" />
           <polygon points="88,168 74,160 80,144 94,152" fill="url(#rubyCrystal)" />
-          <circle cx="242" cy="96" r="1.8" fill="#ffe080" />
-          <circle cx="312" cy="222" r="2" fill="#ff7700" />
-          <circle cx="168" cy="318" r="1.8" fill="#ffaa33" />
-          <circle cx="98" cy="224" r="1.8" fill="#ff5500" />
         </g>
       </svg>
       <div class="relative z-10 flex flex-col items-center justify-center text-center pointer-events-none select-none">
         <div class="brand-capsule px-3 py-0.5 rounded-full flex items-center gap-1.5 mb-1">
           <span class="font-slay italic font-black text-[10px] sm:text-xs text-white tracking-wider">FSN</span>
-          <span class="w-2 h-2 rounded-full bg-[#ff5500] shadow-[0_0_8px_#ff5500]"></span>
+          <span class="w-2 h-2 rounded-full bg-[#ff5500]"></span>
         </div>
         <div class="slay-wordmark text-4xl sm:text-5xl text-slay-orange leading-none">SLAY</div>
       </div>
@@ -334,7 +272,7 @@
 
   <!-- FLOATING RIGHT CTA -->
   <a href="#propose" class="floating-ticket-btn fixed right-0 top-1/2 -translate-y-1/2 z-40 rounded-l-xl px-3 sm:px-4 py-3 flex flex-col items-center justify-center gap-1 cursor-pointer group">
-    <svg class="w-4 h-4 text-orange-400 group-hover:scale-110 transition" viewBox="0 0 24 24" fill="currentColor">
+    <svg class="w-4 h-4 text-orange-400" viewBox="0 0 24 24" fill="currentColor">
       <polygon points="12,2 20,12 12,22 4,12" />
     </svg>
     <span class="text-[9px] sm:text-[10px] font-display uppercase tracking-[0.14em] text-orange-300 leading-tight text-center">
@@ -342,12 +280,9 @@
     </span>
   </a>
 
-  <!-- AUTH MODAL ("КТО ТЫ?") -->
+  <!-- AUTH MODAL -->
   <div id="loginModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md p-4">
     <div class="obsidian-card w-full max-w-lg rounded-3xl p-6 sm:p-8 relative overflow-hidden">
-      <div class="pointer-events-none absolute -top-24 -right-24 w-60 h-60 rounded-full bg-orange-600/20 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-24 -left-24 w-60 h-60 rounded-full bg-red-700/20 blur-3xl"></div>
-
       <div class="text-center mb-6 relative z-10">
         <div class="inline-flex items-center gap-2 brand-capsule px-3.5 py-1 rounded-full mb-3">
           <span class="font-slay italic font-black text-xs text-white tracking-wider">FSN</span>
@@ -365,10 +300,10 @@
             Пароль для <span id="selectedUserNameLabel" class="text-white">...</span>
           </label>
           <input id="passwordInput" type="password" placeholder="Введи пароль..." autocomplete="off"
-            class="w-full rounded-xl bg-black/80 border border-orange-500/45 px-4 py-3 text-white placeholder-orange-200/30 focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-500/35 transition" />
+            class="w-full rounded-xl bg-black/80 border border-orange-500/45 px-4 py-3 text-white placeholder-orange-200/30 focus:outline-none focus:border-orange-400 transition" />
         </div>
 
-        <div id="loginError" class="hidden rounded-xl bg-red-950/85 border border-red-500/80 px-4 py-2.5 text-center text-sm font-bold text-red-400 shadow-[0_0_16px_rgba(255,40,40,0.45)]">
+        <div id="loginError" class="hidden rounded-xl bg-red-950/85 border border-red-500/80 px-4 py-2.5 text-center text-sm font-bold text-red-400">
           Идт нахуй, не угадал
         </div>
 
@@ -379,7 +314,7 @@
     </div>
   </div>
 
-  <!-- ADMIN MODAL (ДАНИ) -->
+  <!-- ADMIN MODAL -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4">
     <div class="obsidian-card w-full max-w-2xl rounded-3xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-orange-500/30 pb-4 mb-5">
@@ -387,7 +322,10 @@
           <div class="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-bold">Режим организатора</div>
           <h2 class="font-display text-2xl text-white uppercase">Админ-панель (Даня)</h2>
         </div>
-        <button id="closeAdminBtn" class="w-9 h-9 rounded-xl border border-orange-500/40 text-orange-300 hover:bg-orange-500/20 cursor-pointer">✕</button>
+        <div class="flex items-center gap-2">
+          <button id="refreshAdminBtn" class="px-3 py-1.5 rounded-xl border border-orange-500/40 text-orange-200 hover:bg-orange-500/20 text-xs font-semibold cursor-pointer">Обновить</button>
+          <button id="closeAdminBtn" class="w-9 h-9 rounded-xl border border-orange-500/40 text-orange-300 hover:bg-orange-500/20 cursor-pointer">✕</button>
+        </div>
       </div>
       <h3 class="text-xs uppercase tracking-widest text-orange-300 font-semibold mb-3">
         Предложенные доп. номинации (<span id="adminCount">0</span> / 5)
@@ -401,42 +339,33 @@
     </div>
   </div>
 
-  <!-- STICKY HEADER -->
-  <header class="sticky top-0 z-40 bg-black/82 backdrop-blur-xl border-b border-orange-500/35 shadow-[0_6px_30px_rgba(255,85,0,0.12)]">
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-black/82 backdrop-blur-xl border-b border-orange-500/35">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
       <nav class="hidden md:flex items-center gap-6 text-[11px] uppercase tracking-[0.14em] text-white/75 font-medium">
         <a href="#featured" class="hover:text-orange-400 transition">Номинации</a>
         <a href="#propose" class="hover:text-orange-400 transition">Этап 1</a>
         <a href="#faq" class="hover:text-orange-400 transition">Вопрос-ответ</a>
       </nav>
-
       <div class="w-9 md:hidden"></div>
-
       <a href="#top" class="brand-capsule px-4 sm:px-5 py-1 rounded-full flex items-center gap-2">
         <span class="font-slay italic font-black text-white text-sm sm:text-base tracking-wider">FSN</span>
-        <span class="w-3.5 h-3.5 rounded-full bg-[#ff5500] shadow-[0_0_10px_#ff5500]"></span>
+        <span class="w-3.5 h-3.5 rounded-full bg-[#ff5500]"></span>
       </a>
-
       <div class="hidden md:flex items-center gap-3">
-        <button id="openAdminBtn" class="hidden px-2.5 py-1 rounded border border-amber-400/70 bg-amber-500/15 text-amber-300 text-[10px] font-bold uppercase tracking-widest hover:bg-amber-500/25 cursor-pointer">
-          АДМИН
-        </button>
+        <button id="openAdminBtn" class="hidden px-2.5 py-1 rounded border border-amber-400/70 bg-amber-500/15 text-amber-300 text-[10px] font-bold uppercase tracking-widest hover:bg-amber-500/25 cursor-pointer">АДМИН</button>
         <div id="headerUserInfo" class="hidden items-center gap-1.5 text-[11px] uppercase tracking-wider text-orange-200 font-semibold">
           <span id="headerUserIcon">🔥</span>
           <span id="headerUserName">Гость</span>
         </div>
-        <button id="authActionBtn" class="text-[11px] uppercase tracking-[0.14em] text-white/85 hover:text-orange-400 font-semibold transition cursor-pointer">
-          Сменить аккаунт
-        </button>
+        <button id="authActionBtn" class="text-[11px] uppercase tracking-[0.14em] text-white/85 hover:text-orange-400 font-semibold transition cursor-pointer">Сменить аккаунт</button>
       </div>
-
       <button id="mobileMenuBtn" class="md:hidden p-2 flex flex-col items-end gap-1.5 cursor-pointer" aria-label="Меню">
         <span class="w-6 h-0.5 bg-[#ff5500] rounded-full"></span>
         <span class="w-4 h-0.5 bg-[#ff7700] rounded-full"></span>
         <span class="w-2.5 h-0.5 bg-[#ffaa00] rounded-full"></span>
       </button>
     </div>
-
     <div id="mobileMenu" class="hidden md:hidden border-t border-orange-500/25 bg-black/95 px-5 py-4 space-y-3 text-xs uppercase tracking-[0.16em]">
       <a href="#featured" class="block text-white/80 hover:text-orange-400 mobile-link">Номинации</a>
       <a href="#propose" class="block text-orange-300 hover:text-orange-400 mobile-link">Этап 1</a>
@@ -452,64 +381,47 @@
   </header>
 
   <main id="top" class="flex-1 relative z-20">
-
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <section class="slay-hero-bg relative min-h-[84vh] flex flex-col items-center justify-center text-center px-4 pt-10 pb-16 overflow-hidden">
       <div id="embersContainer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
-
-      <!-- Canyon Silhouettes -->
       <svg class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-44 sm:h-64 z-10" viewBox="0 0 1440 280" preserveAspectRatio="none">
         <path fill="#0a0403" d="M0,280 L0,60 L75,95 L155,40 L235,130 L325,165 L440,210 L570,225 L720,240 L890,222 L1015,180 L1145,145 L1255,70 L1355,105 L1440,55 L1440,280 Z" />
         <path fill="#050303" d="M0,280 L0,145 L120,175 L250,215 L410,235 L620,255 L860,250 L1080,220 L1260,165 L1440,140 L1440,280 Z" />
-        <path d="M90,260 L118,195 L108,162 M1318,265 L1305,200 L1322,150" stroke="#ff6a00" stroke-width="1.5" stroke-opacity="0.45" fill="none" />
-        <polygon points="105,160 116,132 128,162" fill="url(#rubyCrystal)" opacity="0.95" />
-        <polygon points="1310,152 1322,118 1335,155" fill="url(#rubyCrystal)" opacity="0.95" />
       </svg>
-
       <div class="relative z-20 mb-2 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-black/55 border border-orange-400/50 backdrop-blur text-[11px] sm:text-xs font-semibold text-orange-100 tracking-wide">
         <span id="heroUserEmoji">🔥</span>
         <span id="heroUserText">Добро пожаловать на FSN SLAY 2026</span>
       </div>
-
-      <!-- Central Giant 3D Crystal -->
       <div class="relative w-72 sm:w-96 md:w-[440px] h-72 sm:h-96 md:h-[440px] flex items-center justify-center float-slow z-10">
         <svg viewBox="0 0 420 420" class="w-full h-full drop-shadow-[0_0_55px_rgba(255,115,0,0.8)]">
-          <ellipse cx="210" cy="215" rx="135" ry="155" fill="#ff6a00" opacity="0.22" />
           <polygon points="105,155 155,195 175,355 115,340 82,235" fill="url(#darkShard)" stroke="#ff9933" stroke-opacity="0.55" stroke-width="1.2" />
           <polygon points="315,148 340,235 305,345 245,355 262,195" fill="url(#rubyCrystal)" stroke="#ffcc66" stroke-opacity="0.55" stroke-width="1.2" />
           <polygon points="210,18 262,125 250,335 210,378 170,335 158,125" fill="url(#rubyCrystal)" stroke="#ffe099" stroke-opacity="0.7" stroke-width="1.6" />
           <polygon points="210,18 210,378 170,335 158,125" fill="url(#amberFacet)" opacity="0.6" />
-          <polygon points="210,18 262,125 210,170" fill="#fff6c4" opacity="0.55" />
-          <polygon points="135,245 182,300 160,372 118,342" fill="url(#amberFacet)" opacity="0.95" stroke="#ffdd99" stroke-opacity="0.5" />
-          <polygon points="278,240 302,340 258,376 238,298" fill="url(#darkShard)" opacity="0.95" stroke="#ffaa55" stroke-opacity="0.45" />
         </svg>
-
         <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none pt-12 sm:pt-16">
           <div class="hero-capsule px-4 sm:px-5 py-1 rounded-full flex items-center gap-2 mb-1.5">
             <span class="font-slay italic font-black text-xs sm:text-sm text-white tracking-widest">FSN</span>
-            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-white shadow-[0_0_10px_#fff]"></span>
+            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-white"></span>
           </div>
           <h1 class="slay-wordmark text-6xl sm:text-8xl md:text-9xl text-white leading-none select-none">SLAY</h1>
         </div>
       </div>
-
       <div class="relative z-20 -mt-4 sm:-mt-8">
         <p class="font-display text-lg sm:text-2xl md:text-3xl text-white tracking-[0.22em] uppercase">Главная премия года</p>
         <p class="font-slay text-base sm:text-xl text-orange-100 tracking-[0.28em] mt-2">18.12.26</p>
       </div>
     </section>
 
-    <!-- ==========================================
-         STAGE 1: PROPOSE CUSTOM NOMINATION (STRICT 1/1)
-         ========================================== -->
+    <!-- STAGE 1 -->
     <section id="propose" class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
       <div class="text-center mb-10">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-950/70 border border-orange-500/45 text-orange-300 text-[11px] font-bold uppercase tracking-[0.18em] mb-3">
-          <span>Этап 1 из 2</span><span>•</span><span>Сбор доп. номинаций</span>
+          <span>Этап 1 из 2</span><span>•</span><span id="syncStatusLabel">Облако: синхронизация...</span>
         </div>
         <h2 class="font-display text-3xl sm:text-4xl text-slay-orange uppercase tracking-[0.1em]">Предложить номинацию</h2>
         <p class="text-xs sm:text-sm text-orange-100/70 mt-2 max-w-lg mx-auto">
-          Каждый участник FSN может предложить <strong class="text-white">только одну</strong> свою номинацию. Сохраняется навсегда.
+          Каждый участник FSN может предложить <strong class="text-white">только одну</strong> свою номинацию. Общая база для всех устройств.
         </p>
       </div>
 
@@ -520,12 +432,12 @@
               <div>
                 <label for="nomTitleInput" class="block text-xs uppercase tracking-widest text-orange-300 font-semibold mb-1.5">Название номинации *</label>
                 <input id="nomTitleInput" type="text" required maxlength="60" placeholder="Например: Главный клоун года"
-                  class="w-full rounded-xl bg-black/80 border border-orange-500/45 px-4 py-3 text-white placeholder-orange-200/30 focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-500/30 transition" />
+                  class="w-full rounded-xl bg-black/80 border border-orange-500/45 px-4 py-3 text-white placeholder-orange-200/30 focus:outline-none focus:border-orange-400 transition" />
               </div>
               <div>
                 <label for="nomDescInput" class="block text-xs uppercase tracking-widest text-orange-300 font-semibold mb-1.5">Описание (по желанию)</label>
                 <textarea id="nomDescInput" rows="3" maxlength="160" placeholder="За что вручаем эту награду..."
-                  class="w-full rounded-xl bg-black/80 border border-orange-500/45 px-4 py-3 text-white placeholder-orange-200/30 focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-500/30 transition resize-none"></textarea>
+                  class="w-full rounded-xl bg-black/80 border border-orange-500/45 px-4 py-3 text-white placeholder-orange-200/30 focus:outline-none focus:border-orange-400 transition resize-none"></textarea>
               </div>
               <button type="submit" class="w-full glow-btn py-3.5 rounded-xl font-display uppercase tracking-wider text-sm text-white cursor-pointer">
                 Отправить номинацию
@@ -533,11 +445,8 @@
             </form>
           </div>
 
-          <!-- Strictly Locked State After Submitting 1/1 -->
           <div id="proposalLockedBox" class="hidden text-center py-5">
-            <div class="w-14 h-14 mx-auto mb-4 rounded-2xl border border-orange-400/70 bg-orange-500/15 flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(255,95,0,0.3)]">
-              🔒
-            </div>
+            <div class="w-14 h-14 mx-auto mb-4 rounded-2xl border border-orange-400/70 bg-orange-500/15 flex items-center justify-center text-2xl">🔒</div>
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/50 text-[10px] font-bold uppercase tracking-widest text-orange-200 mb-3">
               Твоя номинация уже отправлена — лимит 1/1
             </div>
@@ -550,490 +459,464 @@
         </div>
 
         <div class="obsidian-card rounded-3xl p-6 sm:p-8">
-          <div class="flex items-center justify-between mb-5">
+          <div class="flex items-center justify-between mb-5 gap-2">
             <h3 class="font-display text-lg text-white uppercase tracking-wider">Уже предложено</h3>
-            <span class="font-slay text-xs text-orange-300 border border-orange-500/40 bg-orange-950/60 px-3 py-1 rounded-full">
-              <span id="proposedCount">0</span> / 5
-            </span>
+            <div class="flex items-center gap-2">
+              <button id="refreshProposalsBtn" class="px-2.5 py-1 rounded-full border border-orange-500/40 text-[11px] text-orange-200 hover:bg-orange-500/20 cursor-pointer">↻</button>
+              <span class="font-slay text-xs text-orange-300 border border-orange-500/40 bg-orange-950/60 px-3 py-1 rounded-full">
+                <span id="proposedCount">0</span> / 5
+              </span>
+            </div>
           </div>
           <div id="proposedList" class="space-y-3"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================
-         FEATURED: "НОМИНАЦИИ 2026" (EXACT MATCH TO REFERENCE)
-         ========================================== -->
+    <!-- FEATURED CROWNS -->
     <section id="featured" class="relative py-20 sm:py-28 px-4 border-t border-orange-500/15">
       <div class="max-w-5xl mx-auto text-center">
-        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl text-slay-orange uppercase tracking-[0.16em]">
-          Номинации 2026
-        </h2>
-        <p class="text-xs sm:text-sm text-white/60 mt-3 max-w-md mx-auto leading-relaxed">
-          Совсем скоро станут известны лучшие в каждой номинации
-        </p>
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl text-slay-orange uppercase tracking-[0.16em]">Номинации 2026</h2>
+        <p class="text-xs sm:text-sm text-white/60 mt-3 max-w-md mx-auto">Совсем скоро станут известны лучшие в каждой номинации</p>
 
-        <!-- Two Side-by-Side 3D Ruby/Amber Crystal Crowns -->
         <div class="mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 gap-14 sm:gap-10 items-end justify-items-center max-w-3xl mx-auto">
-
-          <!-- LEFT CROWN: ШЕФ ГОДА (SLAY KING style) -->
           <div class="crown-card flex flex-col items-center text-center cursor-pointer" onclick="showToast('Голосование откроется после Этапа 1!')">
             <div class="w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center crown-glow">
               <svg viewBox="0 0 240 220" class="w-full h-full">
-                <!-- Center towering faceted diamond spire -->
                 <polygon points="120,16 146,66 120,118 94,66" fill="url(#rubyCrystal)" stroke="#ffd280" stroke-width="1.2" />
-                <polygon points="120,16 120,118 94,66" fill="url(#amberFacet)" opacity="0.65" />
-                <polygon points="120,16 136,56 120,66" fill="#fff6cc" opacity="0.7" />
-                <!-- Center V-chevron shard -->
-                <polygon points="88,92 120,126 152,92 138,148 120,168 102,148" fill="url(#crimsonDeep)" stroke="#ffaa44" stroke-width="1.2" />
-                <polygon points="120,126 152,92 138,148 120,168" fill="url(#amberFacet)" opacity="0.55" />
-                <!-- Left angled spike -->
-                <polygon points="48,54 96,120 76,154 32,88" fill="url(#rubyCrystal)" stroke="#ffaa44" stroke-width="1.2" />
-                <polygon points="48,54 76,154 32,88" fill="url(#amberFacet)" opacity="0.5" />
-                <!-- Right angled spike -->
-                <polygon points="192,54 208,88 164,154 144,120" fill="url(#rubyCrystal)" stroke="#ffaa44" stroke-width="1.2" />
-                <polygon points="192,54 164,154 144,120" fill="url(#crimsonDeep)" opacity="0.75" />
-                <!-- Geometric angular L-shaped base left -->
-                <polygon points="24,116 44,128 52,182 114,182 104,198 34,198" fill="url(#goldBase)" stroke="#ffe099" stroke-width="1.2" />
-                <!-- Geometric angular L-shaped base right -->
-                <polygon points="216,116 206,198 136,198 126,182 188,182 196,128" fill="url(#goldBase)" stroke="#ffe099" stroke-width="1.2" />
-                <!-- Inner left lower crystal -->
-                <polygon points="56,144 106,176 92,180 48,162" fill="url(#amberFacet)" opacity="0.9" />
-                <!-- Inner right lower crystal -->
-                <polygon points="184,144 192,162 148,180 134,176" fill="url(#rubyCrystal)" opacity="0.9" />
+                <polygon points="62,56 88,92 64,132 36,96" fill="url(#rubyCrystal)" stroke="#ffaa44" stroke-width="1" />
+                <polygon points="178,56 204,96 176,132 152,92" fill="url(#rubyCrystal)" stroke="#ffaa44" stroke-width="1" />
+                <polygon points="28,128 212,128 194,186 46,186" fill="url(#amberFacet)" stroke="#ffe699" stroke-width="1.4" />
               </svg>
             </div>
-            <h3 class="font-display text-2xl sm:text-3xl text-slay-orange uppercase tracking-[0.16em] mt-2">
-              Шеф года
-            </h3>
-            <p class="font-slay text-[11px] uppercase tracking-[0.28em] text-orange-300/60 mt-1">
-              SLAY KING
-            </p>
+            <div class="mt-3 font-slay text-lg sm:text-xl uppercase tracking-[0.18em] text-white">ШЕФ ГОДА</div>
+            <div class="text-[11px] uppercase tracking-[0.22em] text-orange-300/75 mt-1">SLAY KING</div>
           </div>
 
-          <!-- RIGHT CROWN: КОРОЛЕВА ГОДА (SLAY QUEEN style) -->
           <div class="crown-card flex flex-col items-center text-center cursor-pointer" onclick="showToast('Голосование откроется после Этапа 1!')">
             <div class="w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center crown-glow">
               <svg viewBox="0 0 240 220" class="w-full h-full">
-                <!-- Center tallest ruby spire -->
-                <polygon points="120,14 142,74 120,146 98,74" fill="url(#rubyCrystal)" stroke="#ffd980" stroke-width="1.2" />
-                <polygon points="120,14 120,146 98,74" fill="url(#crimsonDeep)" opacity="0.7" />
-                <polygon points="120,14 134,64 120,76" fill="#fff5cc" opacity="0.7" />
-                <!-- Mid-left spike -->
-                <polygon points="74,56 104,116 86,154 62,102" fill="url(#rubyCrystal)" stroke="#ffaa44" stroke-width="1.1" />
-                <polygon points="74,56 86,154 62,102" fill="url(#amberFacet)" opacity="0.55" />
-                <!-- Mid-right spike -->
-                <polygon points="166,56 178,102 154,154 136,116" fill="url(#rubyCrystal)" stroke="#ffaa44" stroke-width="1.1" />
-                <polygon points="166,56 154,154 136,116" fill="url(#crimsonDeep)" opacity="0.65" />
-                <!-- Outer left jagged shard -->
-                <polygon points="36,96 70,138 62,162 28,128" fill="url(#crimsonDeep)" stroke="#ff9944" stroke-width="1" />
-                <!-- Outer right jagged shard -->
-                <polygon points="204,96 212,128 178,162 170,138" fill="url(#crimsonDeep)" stroke="#ff9944" stroke-width="1" />
-                <!-- Curved Royal Faceted Gold/Amber Band -->
-                <path d="M18,168 Q120,126 222,168 L208,188 Q120,152 32,188 Z" fill="url(#goldBase)" stroke="#ffe099" stroke-width="1.2" />
-                <!-- Center diamond jewel on band -->
-                <polygon points="120,146 138,164 120,184 102,164" fill="url(#amberFacet)" stroke="#fff4cc" stroke-width="1" />
-                <!-- Side facet cuts along band -->
-                <polygon points="48,164 82,158 76,174 44,178" fill="#ffb84d" opacity="0.55" />
-                <polygon points="192,164 196,178 164,174 158,158" fill="#cc3300" opacity="0.55" />
+                <polygon points="120,20 140,74 120,124 100,74" fill="url(#pinkCrystal)" stroke="#ffc2d6" stroke-width="1.2" />
+                <polygon points="74,48 96,94 74,132 52,94" fill="url(#rubyCrystal)" stroke="#ffaa44" stroke-width="1" />
+                <polygon points="166,48 188,94 166,132 144,94" fill="url(#rubyCrystal)" stroke="#ffaa44" stroke-width="1" />
+                <polygon points="36,132 204,132 184,182 56,182" fill="url(#amberFacet)" stroke="#ffe699" stroke-width="1.4" />
               </svg>
             </div>
-            <h3 class="font-display text-2xl sm:text-3xl text-slay-orange uppercase tracking-[0.16em] mt-2">
-              Королева года
-            </h3>
-            <p class="font-slay text-[11px] uppercase tracking-[0.28em] text-orange-300/60 mt-1">
-              SLAY QUEEN
-            </p>
+            <div class="mt-3 font-slay text-lg sm:text-xl uppercase tracking-[0.18em] text-white">КОРОЛЕВА ГОДА</div>
+            <div class="text-[11px] uppercase tracking-[0.22em] text-orange-300/75 mt-1">SLAY QUEEN</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================
-         CAROUSEL: "БОЛЬШЕ НОМИНАЦИЙ" (01 / 20)
-         ========================================== -->
-    <section class="relative bg-black/70 py-16 sm:py-24 px-4 overflow-hidden">
+    <!-- CAROUSEL -->
+    <section class="relative py-16 px-4">
       <div class="max-w-5xl mx-auto text-center">
-        <h2 class="font-display text-3xl sm:text-5xl text-slay-orange uppercase tracking-[0.14em] mb-12">
-          Больше номинаций
-        </h2>
-
-        <div class="flex items-center justify-center gap-6 sm:gap-14 min-h-[210px] sm:min-h-[240px] mb-6">
-          <div id="carouselPrevPreview" class="hidden sm:flex w-28 h-28 items-center justify-center opacity-25 blur-[1.5px] scale-90 transition duration-300"></div>
-          <div class="relative flex items-center justify-center">
-            <div class="absolute w-44 h-44 sm:w-56 sm:h-56 rounded-full bg-orange-600/20 blur-3xl pointer-events-none"></div>
-            <div id="carouselMainIcon" class="w-40 h-40 sm:w-52 sm:h-52 flex items-center justify-center relative z-10 drop-shadow-[0_0_28px_rgba(255,95,0,0.65)] transition duration-300"></div>
+        <h2 class="font-display text-3xl sm:text-4xl text-slay-orange uppercase tracking-[0.14em] mb-10">Больше номинаций</h2>
+        <div class="flex items-center justify-center gap-4 sm:gap-10">
+          <button id="prevNomBtn" class="carousel-arrow w-11 h-11 flex items-center justify-center text-white font-bold cursor-pointer">‹</button>
+          <div class="obsidian-card rounded-3xl px-8 py-7 w-72 sm:w-96 text-center">
+            <div id="carouselCounter" class="font-slay text-xs text-orange-400 tracking-[0.25em] mb-2">01 / 20</div>
+            <div id="carouselTitle" class="font-display text-2xl sm:text-3xl text-white uppercase">Завоз года</div>
+            <div class="text-xs text-orange-200/65 mt-2">Голосование откроется после Этапа 1</div>
           </div>
-          <div id="carouselNextPreview" class="hidden sm:flex w-28 h-28 items-center justify-center opacity-25 blur-[1.5px] scale-90 transition duration-300"></div>
-        </div>
-
-        <h3 id="carouselTitle" class="font-display text-2xl sm:text-4xl text-slay-orange uppercase tracking-[0.08em]"></h3>
-        <p id="carouselDesc" class="text-xs sm:text-sm text-orange-100/65 mt-2 min-h-[1.25rem] max-w-md mx-auto"></p>
-
-        <div class="mt-8 flex items-center justify-center gap-6">
-          <button id="prevNomBtn" class="carousel-arrow w-12 h-9 cursor-pointer" aria-label="Предыдущая"></button>
-          <div class="font-slay text-base sm:text-lg tracking-[0.2em]">
-            <span id="carouselIndex" class="text-orange-400 font-bold">01</span>
-            <span class="text-white/40 mx-1">/</span>
-            <span id="carouselTotal" class="text-white/75">20</span>
-          </div>
-          <button id="nextNomBtn" class="carousel-arrow carousel-arrow-right w-12 h-9 cursor-pointer" aria-label="Следующая"></button>
+          <button id="nextNomBtn" class="carousel-arrow carousel-arrow-right w-11 h-11 flex items-center justify-center text-white font-bold cursor-pointer">›</button>
         </div>
       </div>
     </section>
 
-    <!-- FULL GRID OF ALL 22 NOMINATIONS -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-      <div id="nominationsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6"></div>
+    <!-- ALL 22 NOMINATIONS -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <h3 class="font-display text-2xl text-center text-white uppercase tracking-[0.14em] mb-8">Все основные номинации</h3>
+      <div id="allNominationsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- FAQ ACCORDION -->
-    <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-      <div class="text-center mb-10">
-        <h2 class="font-display text-3xl sm:text-4xl text-slay-orange uppercase tracking-[0.14em]">Вопрос-ответ</h2>
-      </div>
-      <div id="faqAccordion" class="space-y-1"></div>
+    <!-- FAQ -->
+    <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+      <h2 class="font-display text-3xl text-center text-slay-orange uppercase tracking-[0.14em] mb-8">Вопрос-ответ</h2>
+      <div id="faqList" class="divide-y divide-orange-500/20 border-t border-b border-orange-500/20"></div>
     </section>
   </main>
 
   <!-- FOOTER -->
-  <footer class="relative z-20 border-t border-orange-500/30 bg-[#070302] pt-20 pb-14 px-4 text-center overflow-hidden">
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,95,0,0.22)_0%,rgba(40,12,4,0.4)_45%,transparent_80%)]"></div>
-    <div class="relative z-10 max-w-4xl mx-auto">
-      <div class="inline-flex items-center gap-2 brand-capsule px-4 py-1 rounded-full mb-3">
-        <span class="font-slay italic font-black text-xs text-white tracking-wider">FSN</span>
-        <span class="w-2.5 h-2.5 rounded-full bg-[#ff5500]"></span>
-      </div>
-      <div class="slay-wordmark text-6xl sm:text-8xl text-slay-orange leading-none select-none">SLAY</div>
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-6 text-[11px] uppercase tracking-[0.16em] text-orange-300/60">
-        <a href="#featured" class="hover:text-orange-300 transition">Номинации</a>
-        <a href="#propose" class="hover:text-orange-300 transition">Этап 1</a>
-        <a href="#faq" class="hover:text-orange-300 transition">Вопрос-ответ</a>
-        <button id="replayPreloaderBtn" type="button" class="hover:text-orange-300 transition uppercase cursor-pointer">Повторить загрузку</button>
-      </div>
-      <p class="mt-10 text-[11px] text-orange-200/35 tracking-widest uppercase">FSN SLAY 2026 • Цифровая природа</p>
-    </div>
+  <footer class="relative z-20 border-t border-orange-500/25 bg-black/90 py-10 px-4 text-center">
+    <div class="slay-wordmark text-4xl text-slay-orange mb-3">SLAY</div>
+    <p class="text-xs text-white/55 mb-4">FSN SLAY 2026 • Закрытая премия для своих</p>
+    <button id="replayPreloaderBtn" class="px-4 py-2 rounded-xl border border-orange-500/45 text-xs uppercase tracking-widest text-orange-300 hover:bg-orange-500/15 cursor-pointer">
+      Повторить загрузку
+    </button>
   </footer>
 
   <script>
+    const SUPABASE_CFG = {
+      url: "https://vppwryakmqsbkdbfqrom.supabase.co",
+      key: "sb_publishable_76H_mqgajWaYstdv2VX5xA_dcajcjca",
+      table: "proposals",
+      cacheKey: "fsn_slay_proposals_cache_2026"
+    };
+
     const USERS = [
-      { id: 'danya', name: 'Даня', pass: '2282077', icon: '👑', tagline: 'Организатор • Админ FSN', isAdmin: true, accent: '#ffaa00' },
-      { id: 'dimon', name: 'Димон', pass: '67426742', icon: '🔥', tagline: 'Легенда FSN • Выпуск 2026', isAdmin: false, accent: '#ff5500' },
-      { id: 'mike', name: 'Майк', pass: '1871488', icon: '⚡', tagline: 'Главный по завозам FSN', isAdmin: false, accent: '#ff7700' },
-      { id: 'egor', name: 'Егор', pass: '1488666', icon: '💎', tagline: 'Эксперт премии FSN', isAdmin: false, accent: '#ff8c42' },
-      { id: 'kirill', name: 'Кирилл', pass: '200300', icon: '🎯', tagline: 'VIP-кристалл FSN', isAdmin: false, accent: '#ff4433' }
+      { name: "Даня", pass: "2282077", emoji: "👑", tagline: "Организатор FSN" },
+      { name: "Димон", pass: "67426742", emoji: "⚡", tagline: "Ветеран FSN" },
+      { name: "Майк", pass: "1871488", emoji: "🔥", tagline: "Легенда FSN" },
+      { name: "Егор", pass: "1488666", emoji: "💎", tagline: "Свой человек" },
+      { name: "Кирилл", pass: "200300", emoji: "🎨", tagline: "Арт-магистр" }
     ];
 
-    function getCrystalSvg(type) {
-      const icons = {
-        cup: `<svg viewBox="0 0 120 120" class="w-full h-full"><polygon points="60,100 32,110 42,88 78,88 88,110" fill="url(#darkShard)"/><polygon points="30,24 90,24 78,68 42,68" fill="url(#rubyCrystal)" stroke="#ffd280" stroke-width="1.2"/><polygon points="60,24 90,24 78,68 60,68" fill="url(#amberFacet)" opacity="0.65"/><polygon points="52,68 68,68 65,88 55,88" fill="url(#rubyCrystal)"/></svg>`,
-        sword: `<svg viewBox="0 0 120 120" class="w-full h-full"><polygon points="60,10 74,38 66,84 54,84 46,38" fill="url(#rubyCrystal)" stroke="#ffe099" stroke-width="1.2"/><polygon points="34,76 86,76 80,86 40,86" fill="url(#darkShard)" stroke="#ffaa55"/><polygon points="55,86 65,86 63,110 57,110" fill="url(#rubyCrystal)"/></svg>`,
-        grenade: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="24" r="10" fill="none" stroke="#ff9933" stroke-width="4"/><rect x="46" y="34" width="28" height="14" rx="4" fill="url(#darkShard)" stroke="#ffcc66"/><polygon points="60,46 84,62 78,96 60,108 42,96 36,62" fill="url(#rubyCrystal)" stroke="#ffd280" stroke-width="1.2"/></svg>`,
-        gamepad: `<svg viewBox="0 0 120 120" class="w-full h-full"><polygon points="28,42 92,42 106,78 86,92 70,74 50,74 34,92 14,78" fill="url(#rubyCrystal)" stroke="#ffd280" stroke-width="1.2"/><circle cx="42" cy="58" r="6" fill="#ffe6a3"/><circle cx="78" cy="54" r="4" fill="#ffe6a3"/><circle cx="86" cy="62" r="4" fill="#ffaa44"/></svg>`,
-        crown: `<svg viewBox="0 0 120 120" class="w-full h-full"><polygon points="18,86 24,34 46,60 60,22 74,60 96,34 102,86" fill="url(#rubyCrystal)" stroke="#ffe099" stroke-width="1.3"/><rect x="20" y="88" width="80" height="12" rx="3" fill="url(#darkShard)" stroke="#ffaa44"/></svg>`,
-        flame: `<svg viewBox="0 0 120 120" class="w-full h-full"><polygon points="60,14 88,52 80,96 60,108 40,96 32,52" fill="url(#rubyCrystal)" stroke="#ffd280" stroke-width="1.2"/><polygon points="60,34 74,62 60,96 46,62" fill="url(#amberFacet)" opacity="0.85"/></svg>`,
-        shield: `<svg viewBox="0 0 120 120" class="w-full h-full"><polygon points="60,16 98,32 90,78 60,106 30,78 22,32" fill="url(#rubyCrystal)" stroke="#ffe099" stroke-width="1.3"/></svg>`,
-        diamond: `<svg viewBox="0 0 120 120" class="w-full h-full"><polygon points="60,14 98,52 60,106 22,52" fill="url(#rubyCrystal)" stroke="#ffe099" stroke-width="1.3"/></svg>`
-      };
-      return icons[type] || icons.diamond;
-    }
-
-    const NOMINATIONS = [
-      { title: 'Шеф года', desc: 'Главная награда (SLAY KING)', icon: 'crown' },
-      { title: 'Королева года', desc: 'Главная награда (SLAY QUEEN)', icon: 'crown' },
-      { title: 'Завоз года', desc: '', icon: 'flame' },
-      { title: 'Проект года', desc: '', icon: 'cup' },
-      { title: 'Лучшая работа Арт магистра', desc: 'Выбор среди нарисованных мемов и артов', icon: 'diamond' },
-      { title: 'КСер', desc: '', icon: 'grenade' },
-      { title: 'Хойщик года', desc: '', icon: 'sword' },
-      { title: 'Занятой года', desc: '', icon: 'shield' },
-      { title: 'Свободный года', desc: '', icon: 'diamond' },
-      { title: 'Человек мем года', desc: '', icon: 'flame' },
-      { title: 'Мем года', desc: '', icon: 'flame' },
-      { title: 'Трудоголик года', desc: '', icon: 'shield' },
-      { title: 'Аморал года', desc: '', icon: 'flame' },
-      { title: 'Воздухан года', desc: '', icon: 'diamond' },
-      { title: 'Руинер года', desc: '', icon: 'grenade' },
-      { title: 'Громкий года', desc: '', icon: 'flame' },
-      { title: 'Дипломат года', desc: '', icon: 'shield' },
-      { title: 'Шок года', desc: '', icon: 'diamond' },
-      { title: 'Пинг года', desc: '', icon: 'gamepad' },
-      { title: 'Цитатник года', desc: '', icon: 'cup' },
-      { title: 'Комфортик года', desc: '', icon: 'cup' },
-      { title: 'Рейджбайтер года', desc: '', icon: 'sword' }
+    const MAIN_NOMINATIONS = [
+      "Шеф года", "Королева года", "Завоз года", "Проект года",
+      "Лучшая работа Арт магистра", "КСер", "Хойщик года", "Занятой года",
+      "Свободный года", "Человек мем года", "Мем года", "Трудоголик года",
+      "Аморал года", "Воздухан года", "Руинер года", "Громкий года",
+      "Дипломат года", "Шок года", "Пинг года", "Цитатник года",
+      "Комфортик года", "Рейджбайтер года"
     ];
 
-    const CAROUSEL_NOMS = NOMINATIONS.slice(2); // 20 remaining nominations
+    const CAROUSEL_NOMINATIONS = MAIN_NOMINATIONS.slice(2);
 
     const FAQ_ITEMS = [
-      { q: 'КОГДА ОТКРОЕТСЯ ГОЛОСОВАНИЕ?', a: 'После того как все 5 участников предложат свои дополнительные номинации (Этап 1).' },
-      { q: 'СКОЛЬКО НОМИНАЦИЙ МОЖНО ПРЕДЛОЖИТЬ?', a: 'Каждый участник FSN может добавить строго одну свою номинацию.' },
-      { q: 'ЧТО ЗА СТИЛЬ У ПРЕМИИ 2026?', a: '«Цифровая природа» — сочетание живой органики, тёмных скал, светящихся кристаллов и огненного неона.' }
+      { q: "Почему нельзя проголосовать прямо сейчас?", a: "Сначала идёт Этап 1 — сбор дополнительных номинаций от участников FSN. Голосование откроется после утверждения списка." },
+      { q: "Сколько номинаций можно предложить?", a: "Ровно одну на человека. Лимит проверяется и на сайте, и на стороне базы Supabase." },
+      { q: "Почему не видно мою заявку на другом устройстве?", a: "Теперь заявки идут в общую базу Supabase. Нажми кнопку обновления ↻ или проверь, что открыта актуальная ссылка." }
     ];
 
-    const KEY_USER = 'fsn_slay_user_2026';
-    const KEY_PROPS = 'fsn_slay_proposals_2026';
-    let selectedLoginId = USERS[0].id;
-    let currentUser = null;
-    let carouselIdx = 0;
+    let selectedUser = USERS[0].name;
+    let currentUser = localStorage.getItem("fsn_slay_current_user_2026") || null;
+    let proposals = [];
+    let carouselIndex = 0;
 
-    const getProposals = () => {
-      try { return JSON.parse(localStorage.getItem(KEY_PROPS)) || []; }
-      catch { return []; }
-    };
-    const saveProposals = (list) => localStorage.setItem(KEY_PROPS, JSON.stringify(list));
+    function sbHeaders(extra = {}) {
+      return {
+        "apikey": SUPABASE_CFG.key,
+        "Authorization": `Bearer ${SUPABASE_CFG.key}`,
+        "Content-Type": "application/json",
+        ...extra
+      };
+    }
 
-    let toastTimer = null;
     function showToast(msg) {
-      const t = document.getElementById('toast');
-      document.getElementById('toastText').textContent = msg;
-      t.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+      const el = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
     }
 
-    function initEmbers() {
-      const c = document.getElementById('embersContainer');
-      for (let i = 0; i < 24; i++) {
-        const d = document.createElement('div');
-        d.className = 'ember';
-        d.style.left = Math.random() * 100 + '%';
-        d.style.bottom = (Math.random() * 45) + '%';
-        d.style.animationDuration = (4 + Math.random() * 5) + 's';
-        d.style.animationDelay = (Math.random() * 5) + 's';
-        c.appendChild(d);
+    async function fetchProposals() {
+      const label = document.getElementById("syncStatusLabel");
+      try {
+        const res = await fetch(`${SUPABASE_CFG.url}/rest/v1/${SUPABASE_CFG.table}?select=id,user_name,title,created_at&order=created_at.desc`, {
+          headers: sbHeaders()
+        });
+        if (!res.ok) throw new Error(res.status);
+        const rows = await res.json();
+        proposals = rows.map(r => {
+          let title = r.title || "";
+          let desc = "";
+          if (title.includes(" — ")) {
+            const parts = title.split(" — ");
+            title = parts[0];
+            desc = parts.slice(1).join(" — ");
+          }
+          return {
+            id: r.id,
+            user: r.user_name,
+            title,
+            desc,
+            createdAt: r.created_at
+          };
+        });
+        localStorage.setItem(SUPABASE_CFG.cacheKey, JSON.stringify(proposals));
+        label.textContent = "Облако: онлайн";
+      } catch {
+        proposals = JSON.parse(localStorage.getItem(SUPABASE_CFG.cacheKey) || "[]");
+        label.textContent = "Локальный кэш";
       }
-    }
-
-    function renderLoginCards() {
-      const grid = document.getElementById('userSelectGrid');
-      const label = document.getElementById('selectedUserNameLabel');
-      grid.innerHTML = '';
-      USERS.forEach(u => {
-        const active = u.id === selectedLoginId;
-        if (active) label.textContent = u.name;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `p-3 rounded-2xl border text-center transition cursor-pointer ${
-          active ? 'bg-orange-500/25 border-orange-400 text-white shadow-[0_0_16px_rgba(255,95,0,0.4)]' : 'bg-black/70 border-orange-500/25 text-orange-200/70 hover:border-orange-500/55'
-        }`;
-        btn.innerHTML = `<div class="text-2xl mb-1">${u.icon}</div><div class="font-bold text-sm">${u.name}</div>${u.isAdmin ? '<div class="text-[9px] text-amber-400 uppercase tracking-widest">Админ</div>' : ''}`;
-        btn.onclick = () => {
-          selectedLoginId = u.id;
-          document.getElementById('loginError').classList.add('hidden');
-          renderLoginCards();
-        };
-        grid.appendChild(btn);
-      });
-    }
-
-    function applyUser(user) {
-      currentUser = user;
-      document.documentElement.style.setProperty('--accent', user.accent || '#ff5500');
-      document.getElementById('loginModal').classList.add('hidden');
-      document.getElementById('headerUserName').textContent = user.name;
-      document.getElementById('headerUserIcon').textContent = user.icon;
-      document.getElementById('headerUserInfo').classList.remove('hidden');
-      document.getElementById('headerUserInfo').classList.add('flex');
-      document.getElementById('mobileUserLabel').textContent = `${user.icon} ${user.name}`;
-      document.getElementById('heroUserEmoji').textContent = user.icon;
-      document.getElementById('heroUserText').textContent = `${user.name} • ${user.tagline}`;
-      document.getElementById('openAdminBtn').classList.toggle('hidden', !user.isAdmin);
-      document.getElementById('mobileAdminBtn').classList.toggle('hidden', !user.isAdmin);
       renderProposals();
     }
 
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = document.getElementById('passwordInput');
-      const err = document.getElementById('loginError');
-      const target = USERS.find(u => u.id === selectedLoginId);
-      if (target && input.value.trim() === target.pass) {
-        err.classList.add('hidden');
-        localStorage.setItem(KEY_USER, target.id);
-        input.value = '';
-        showPreloader(1800);
-        applyUser(target);
-        showToast(`Добро пожаловать, ${target.name}!`);
-      } else {
-        err.classList.remove('hidden');
-        err.classList.remove('shake');
-        void err.offsetWidth;
-        err.classList.add('shake');
+    async function createProposal(userName, title, desc) {
+      const combined = desc ? `${title} — ${desc}` : title;
+      const res = await fetch(`${SUPABASE_CFG.url}/rest/v1/${SUPABASE_CFG.table}`, {
+        method: "POST",
+        headers: sbHeaders({ "Prefer": "return=representation" }),
+        body: JSON.stringify([{ user_name: userName, title: combined }])
+      });
+      if (res.status === 409) {
+        return { ok: false, message: "Лимит 1/1 исчерпан: ты уже предложил номинацию." };
       }
-    });
-
-    function doLogout() {
-      localStorage.removeItem(KEY_USER);
-      currentUser = null;
-      document.getElementById('loginModal').classList.remove('hidden');
-      renderLoginCards();
+      if (!res.ok) {
+        return { ok: false, message: `Ошибка сохранения (${res.status})` };
+      }
+      await fetchProposals();
+      return { ok: true };
     }
-    document.getElementById('authActionBtn').onclick = doLogout;
-    document.getElementById('mobileLogoutBtn').onclick = () => {
-      document.getElementById('mobileMenu').classList.add('hidden');
-      doLogout();
-    };
-    document.getElementById('mobileMenuBtn').onclick = () => document.getElementById('mobileMenu').classList.toggle('hidden');
-    document.querySelectorAll('.mobile-link').forEach(a => a.onclick = () => document.getElementById('mobileMenu').classList.add('hidden'));
 
-    function updateCarousel() {
-      const len = CAROUSEL_NOMS.length;
-      const cur = CAROUSEL_NOMS[carouselIdx];
-      const prev = CAROUSEL_NOMS[(carouselIdx - 1 + len) % len];
-      const next = CAROUSEL_NOMS[(carouselIdx + 1) % len];
-      document.getElementById('carouselMainIcon').innerHTML = getCrystalSvg(cur.icon);
-      document.getElementById('carouselPrevPreview').innerHTML = getCrystalSvg(prev.icon);
-      document.getElementById('carouselNextPreview').innerHTML = getCrystalSvg(next.icon);
-      document.getElementById('carouselTitle').textContent = cur.title;
-      document.getElementById('carouselDesc').textContent = cur.desc;
-      document.getElementById('carouselIndex').textContent = String(carouselIdx + 1).padStart(2, '0');
-      document.getElementById('carouselTotal').textContent = String(len).padStart(2, '0');
+    async function deleteProposal(id) {
+      const res = await fetch(`${SUPABASE_CFG.url}/rest/v1/${SUPABASE_CFG.table}?id=eq.${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: sbHeaders({ "Prefer": "return=minimal" })
+      });
+      if (res.ok) {
+        await fetchProposals();
+        showToast("Заявка удалена");
+      }
     }
-    document.getElementById('prevNomBtn').onclick = () => { carouselIdx = (carouselIdx - 1 + CAROUSEL_NOMS.length) % CAROUSEL_NOMS.length; updateCarousel(); };
-    document.getElementById('nextNomBtn').onclick = () => { carouselIdx = (carouselIdx + 1) % CAROUSEL_NOMS.length; updateCarousel(); };
 
-    function renderGrid() {
-      const grid = document.getElementById('nominationsGrid');
-      grid.innerHTML = '';
-      NOMINATIONS.forEach((nom, idx) => {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'nom-grid-card flex flex-col items-center text-center p-4 sm:p-5 rounded-2xl cursor-pointer group';
-        card.innerHTML = `
-          <div class="w-20 h-20 sm:w-24 sm:h-24 mb-3 group-hover:scale-110 transition drop-shadow-[0_0_20px_rgba(255,95,0,0.5)]">${getCrystalSvg(nom.icon)}</div>
-          <div class="font-display text-xs sm:text-sm uppercase tracking-wider text-orange-300 group-hover:text-white transition leading-snug">${nom.title}</div>
-          <div class="mt-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full bg-red-950/50 border border-red-500/35 text-[9px] uppercase tracking-wider text-red-300/90 font-semibold">Голосование скоро откроется</div>
-          <div class="text-[10px] text-white/35 font-slay mt-1.5">#${String(idx + 1).padStart(2, '0')}</div>
-        `;
-        card.onclick = () => showToast('Этап 1: сначала предлагаем доп. номинации. Голосование откроется позже!');
-        grid.appendChild(card);
+    function renderUserGrid() {
+      const grid = document.getElementById("userSelectGrid");
+      grid.innerHTML = USERS.map(u => {
+        const active = u.name === selectedUser;
+        return `
+          <button type="button" data-user="${u.name}"
+            class="user-pick rounded-2xl p-3 border text-left transition cursor-pointer ${active ? "border-orange-400 bg-orange-500/20" : "border-orange-500/25 bg-black/60 hover:border-orange-500/60"}">
+            <div class="text-lg">${u.emoji}</div>
+            <div class="font-bold text-sm text-white">${u.name}</div>
+            <div class="text-[10px] text-orange-200/60">${u.tagline}</div>
+          </button>`;
+      }).join("");
+      document.getElementById("selectedUserNameLabel").textContent = selectedUser;
+      grid.querySelectorAll(".user-pick").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedUser = btn.dataset.user;
+          document.getElementById("loginError").classList.add("hidden");
+          renderUserGrid();
+        });
       });
     }
 
-    const escapeHtml = s => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    function applyUserUI() {
+      const modal = document.getElementById("loginModal");
+      const userObj = USERS.find(u => u.name === currentUser);
+      if (!userObj) {
+        modal.classList.remove("hidden");
+        return;
+      }
+      modal.classList.add("hidden");
+      document.getElementById("headerUserInfo").classList.remove("hidden");
+      document.getElementById("headerUserInfo").classList.add("flex");
+      document.getElementById("headerUserIcon").textContent = userObj.emoji;
+      document.getElementById("headerUserName").textContent = userObj.name;
+      document.getElementById("mobileUserLabel").textContent = `${userObj.emoji} ${userObj.name}`;
+      document.getElementById("heroUserEmoji").textContent = userObj.emoji;
+      document.getElementById("heroUserText").textContent = `${userObj.name}, добро пожаловать на FSN SLAY 2026`;
+
+      const isDanya = userObj.name === "Даня";
+      document.getElementById("openAdminBtn").classList.toggle("hidden", !isDanya);
+      document.getElementById("mobileAdminBtn").classList.toggle("hidden", !isDanya);
+      renderProposals();
+    }
 
     function renderProposals() {
-      const list = getProposals();
-      document.getElementById('proposedCount').textContent = list.length;
-      const el = document.getElementById('proposedList');
-      el.innerHTML = '';
-      if (!list.length) {
-        el.innerHTML = '<div class="rounded-2xl border border-dashed border-orange-500/30 p-6 text-center text-xs text-orange-200/45">Пока никто не предложил номинацию. Будь первым!</div>';
-      } else {
-        list.forEach(p => {
-          const row = document.createElement('div');
-          row.className = 'rounded-2xl bg-black/75 border border-orange-500/35 p-4';
-          row.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-white text-sm">${escapeHtml(p.title)}</span>
-              <span class="px-2 py-0.5 rounded-full bg-orange-500/20 border border-orange-500/40 text-[10px] text-orange-300 font-semibold">${p.userIcon} ${escapeHtml(p.userName)}</span>
-            </div>
-            ${p.desc ? `<p class="text-xs text-orange-100/65 mt-1">${escapeHtml(p.desc)}</p>` : ''}
-            <div class="text-[10px] text-orange-400/50 mt-1.5 font-slay">${p.time || ''}</div>
-          `;
-          el.appendChild(row);
-        });
-      }
+      document.getElementById("proposedCount").textContent = proposals.length;
+      document.getElementById("adminCount").textContent = proposals.length;
 
-      const mine = currentUser ? list.find(p => p.userId === currentUser.id) : null;
-      document.getElementById('proposalFormBox').classList.toggle('hidden', !!mine);
-      document.getElementById('proposalLockedBox').classList.toggle('hidden', !mine);
+      const listEl = document.getElementById("proposedList");
+      listEl.innerHTML = proposals.length
+        ? proposals.map(p => `
+            <div class="rounded-2xl bg-black/75 border border-orange-500/25 p-3.5">
+              <div class="flex items-center justify-between text-xs text-orange-300 font-semibold mb-1">
+                <span>${p.user}</span>
+                <span class="text-[10px] text-white/40">${p.createdAt ? new Date(p.createdAt).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : ""}</span>
+              </div>
+              <div class="font-bold text-sm text-white">${p.title}</div>
+              ${p.desc ? `<div class="text-xs text-orange-100/65 mt-0.5">${p.desc}</div>` : ""}
+            </div>`).join("")
+        : `<div class="text-sm text-white/45 text-center py-6">Пока никто не предложил номинацию</div>`;
+
+      const mine = proposals.find(p => p.user === currentUser);
+      const formBox = document.getElementById("proposalFormBox");
+      const lockedBox = document.getElementById("proposalLockedBox");
       if (mine) {
-        document.getElementById('myPropTitle').textContent = mine.title;
-        document.getElementById('myPropDesc').textContent = mine.desc || 'Без описания';
-        document.getElementById('myPropTime').textContent = mine.time ? `Отправлено: ${mine.time}` : '';
+        formBox.classList.add("hidden");
+        lockedBox.classList.remove("hidden");
+        document.getElementById("myPropTitle").textContent = mine.title;
+        document.getElementById("myPropDesc").textContent = mine.desc || "Без описания";
+        document.getElementById("myPropTime").textContent = mine.createdAt ? new Date(mine.createdAt).toLocaleString("ru-RU") : "Сохранено";
+      } else {
+        formBox.classList.remove("hidden");
+        lockedBox.classList.add("hidden");
       }
-    }
 
-    document.getElementById('proposalForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-      const list = getProposals();
-      if (list.some(p => p.userId === currentUser.id)) return renderProposals();
-      const title = document.getElementById('nomTitleInput').value.trim();
-      const desc = document.getElementById('nomDescInput').value.trim();
-      if (!title) return;
-      const time = new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-      list.push({ id: Date.now(), userId: currentUser.id, userName: currentUser.name, userIcon: currentUser.icon, title, desc, time });
-      saveProposals(list);
-      document.getElementById('nomTitleInput').value = '';
-      document.getElementById('nomDescInput').value = '';
-      renderProposals();
-      showToast('Твоя номинация сохранена! Лимит 1/1 использован.');
-    });
+      const adminList = document.getElementById("adminProposalsList");
+      adminList.innerHTML = proposals.length
+        ? proposals.map(p => `
+            <div class="flex items-center justify-between gap-3 rounded-2xl bg-black/80 border border-orange-500/30 p-3.5">
+              <div>
+                <div class="text-xs text-orange-300 font-bold">${p.user}</div>
+                <div class="text-sm text-white font-semibold">${p.title}</div>
+                ${p.desc ? `<div class="text-xs text-white/60">${p.desc}</div>` : ""}
+              </div>
+              <button data-id="${p.id}" class="del-prop-btn px-3 py-1.5 rounded-xl border border-red-500/60 text-red-400 text-xs hover:bg-red-950/60 cursor-pointer">Удалить</button>
+            </div>`).join("")
+        : `<div class="text-sm text-white/45">Список пуст</div>`;
 
-    function renderAdmin() {
-      const list = getProposals();
-      document.getElementById('adminCount').textContent = list.length;
-      const box = document.getElementById('adminProposalsList');
-      box.innerHTML = '';
-      if (!list.length) { box.innerHTML = '<p class="text-xs text-orange-200/50">Заявок пока нет.</p>'; return; }
-      list.forEach(p => {
-        const div = document.createElement('div');
-        div.className = 'flex items-start justify-between gap-3 rounded-xl bg-black/70 border border-orange-500/30 p-3';
-        div.innerHTML = `<div><div class="font-bold text-white text-sm">${escapeHtml(p.title)}</div><div class="text-[11px] text-orange-300">${escapeHtml(p.userName)} • ${p.time || ''}</div>${p.desc ? `<div class="text-xs text-orange-100/60 mt-0.5">${escapeHtml(p.desc)}</div>` : ''}</div><button class="px-2.5 py-1 rounded-lg border border-red-500/50 text-red-400 text-[11px] hover:bg-red-950/60 cursor-pointer">Удалить</button>`;
-        div.querySelector('button').onclick = () => {
-          saveProposals(getProposals().filter(x => x.id !== p.id));
-          renderAdmin();
-          renderProposals();
-        };
-        box.appendChild(div);
+      adminList.querySelectorAll(".del-prop-btn").forEach(btn => {
+        btn.addEventListener("click", () => deleteProposal(btn.dataset.id));
       });
     }
-    const openAdmin = () => { renderAdmin(); document.getElementById('adminModal').classList.remove('hidden'); };
-    document.getElementById('openAdminBtn').onclick = openAdmin;
-    document.getElementById('mobileAdminBtn').onclick = () => { document.getElementById('mobileMenu').classList.add('hidden'); openAdmin(); };
-    document.getElementById('closeAdminBtn').onclick = () => document.getElementById('adminModal').classList.add('hidden');
-    document.getElementById('resetProposalsBtn').onclick = () => { saveProposals([]); renderAdmin(); renderProposals(); };
 
-    function renderFaq() {
-      const box = document.getElementById('faqAccordion');
-      FAQ_ITEMS.forEach(item => {
-        const wrap = document.createElement('div');
-        wrap.className = 'faq-line';
-        wrap.innerHTML = `
-          <button type="button" class="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group">
-            <span class="font-display text-sm sm:text-base uppercase tracking-wider text-white group-hover:text-orange-300 transition">${item.q}</span>
-            <span class="faq-star text-orange-500 text-lg transition-transform duration-300 flex-shrink-0">✦</span>
+    function renderCarousel() {
+      const total = CAROUSEL_NOMINATIONS.length;
+      document.getElementById("carouselCounter").textContent = `${String(carouselIndex + 1).padStart(2, "0")} / ${total}`;
+      document.getElementById("carouselTitle").textContent = CAROUSEL_NOMINATIONS[carouselIndex];
+    }
+
+    function renderAllGrid() {
+      document.getElementById("allNominationsGrid").innerHTML = MAIN_NOMINATIONS.map((name, i) => `
+        <div class="nom-grid-card rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <div class="text-[10px] font-slay text-orange-400/80">#${String(i + 1).padStart(2, "0")}</div>
+            <div class="font-bold text-sm text-white mt-0.5">${name}</div>
+          </div>
+          <span class="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-orange-500/15 border border-orange-500/35 text-orange-200">Скоро</span>
+        </div>`).join("");
+    }
+
+    function renderFAQ() {
+      document.getElementById("faqList").innerHTML = FAQ_ITEMS.map((item, idx) => `
+        <div class="faq-line py-4">
+          <button type="button" class="faq-toggle w-full flex items-center justify-between text-left font-semibold text-sm sm:text-base text-white cursor-pointer" data-idx="${idx}">
+            <span>${item.q}</span>
+            <span class="text-orange-400 ml-3">+</span>
           </button>
-          <div class="faq-body hidden pb-5 text-xs sm:text-sm text-orange-100/70 leading-relaxed">${item.a}</div>
-        `;
-        const btn = wrap.querySelector('button');
-        const body = wrap.querySelector('.faq-body');
-        const star = wrap.querySelector('.faq-star');
-        btn.onclick = () => {
-          const open = !body.classList.contains('hidden');
-          body.classList.toggle('hidden');
-          star.style.transform = open ? 'rotate(0deg)' : 'rotate(45deg)';
-        };
-        box.appendChild(wrap);
+          <div id="faqAns-${idx}" class="hidden text-xs sm:text-sm text-orange-100/70 pt-2.5 leading-relaxed">${item.a}</div>
+        </div>`).join("");
+      document.querySelectorAll(".faq-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById(`faqAns-${btn.dataset.idx}`).classList.toggle("hidden");
+        });
       });
     }
 
-    function showPreloader(duration = 1800) {
-      const pre = document.getElementById('preloader');
-      if (!pre) return;
-      pre.classList.remove('hidden', 'preloader-hidden');
+    function runPreloader(duration = 1400) {
+      const el = document.getElementById("preloader");
+      el.classList.remove("preloader-hidden");
+      el.style.display = "flex";
       setTimeout(() => {
-        pre.classList.add('preloader-hidden');
-        setTimeout(() => pre.classList.add('hidden'), 600);
+        el.classList.add("preloader-hidden");
+        setTimeout(() => { el.style.display = "none"; }, 600);
       }, duration);
     }
-    document.getElementById('replayPreloaderBtn')?.addEventListener('click', () => showPreloader(1800));
 
-    showPreloader(1800);
-    initEmbers();
-    renderLoginCards();
-    updateCarousel();
-    renderGrid();
-    renderFaq();
-
-    const savedId = localStorage.getItem(KEY_USER);
-    if (savedId) {
-      const found = USERS.find(u => u.id === savedId);
-      if (found) applyUser(found);
+    function spawnEmbers() {
+      const box = document.getElementById("embersContainer");
+      for (let i = 0; i < 18; i++) {
+        const s = document.createElement("span");
+        s.className = "ember";
+        s.style.left = `${Math.random() * 100}%`;
+        s.style.bottom = `${Math.random() * 25}%`;
+        s.style.animationDuration = `${4 + Math.random() * 5}s`;
+        s.style.animationDelay = `${Math.random() * 4}s`;
+        box.appendChild(s);
+      }
     }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pass = document.getElementById("passwordInput").value.trim();
+      const user = USERS.find(u => u.name === selectedUser);
+      const err = document.getElementById("loginError");
+      if (!user || user.pass !== pass) {
+        err.textContent = "Идт нахуй, не угадал";
+        err.classList.remove("hidden");
+        err.classList.remove("shake");
+        void err.offsetWidth;
+        err.classList.add("shake");
+        return;
+      }
+      err.classList.add("hidden");
+      document.getElementById("passwordInput").value = "";
+      currentUser = user.name;
+      localStorage.setItem("fsn_slay_current_user_2026", currentUser);
+      runPreloader(900);
+      applyUserUI();
+      await fetchProposals();
+    });
+
+    document.getElementById("proposalForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        document.getElementById("loginModal").classList.remove("hidden");
+        return;
+      }
+      if (proposals.some(p => p.user === currentUser)) {
+        showToast("Лимит 1/1 уже исчерпан");
+        renderProposals();
+        return;
+      }
+      const title = document.getElementById("nomTitleInput").value.trim();
+      const desc = document.getElementById("nomDescInput").value.trim();
+      if (!title) return;
+      const res = await createProposal(currentUser, title, desc);
+      if (!res.ok) {
+        showToast(res.message);
+        return;
+      }
+      document.getElementById("nomTitleInput").value = "";
+      document.getElementById("nomDescInput").value = "";
+      showToast("Номинация сохранена в облаке!");
+    });
+
+    document.getElementById("refreshProposalsBtn").addEventListener("click", fetchProposals);
+    document.getElementById("refreshAdminBtn").addEventListener("click", fetchProposals);
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      fetchProposals();
+      document.getElementById("adminModal").classList.remove("hidden");
+    });
+    document.getElementById("mobileAdminBtn").addEventListener("click", () => {
+      fetchProposals();
+      document.getElementById("adminModal").classList.remove("hidden");
+    });
+    document.getElementById("closeAdminBtn").addEventListener("click", () => {
+      document.getElementById("adminModal").classList.add("hidden");
+    });
+    document.getElementById("resetProposalsBtn").addEventListener("click", async () => {
+      for (const p of proposals) {
+        if (p.id !== undefined) {
+          await fetch(`${SUPABASE_CFG.url}/rest/v1/${SUPABASE_CFG.table}?id=eq.${encodeURIComponent(p.id)}`, {
+            method: "DELETE",
+            headers: sbHeaders({ "Prefer": "return=minimal" })
+          });
+        }
+      }
+      await fetchProposals();
+      showToast("Все заявки очищены");
+    });
+
+    const logout = () => {
+      currentUser = null;
+      localStorage.removeItem("fsn_slay_current_user_2026");
+      document.getElementById("loginModal").classList.remove("hidden");
+    };
+    document.getElementById("authActionBtn").addEventListener("click", logout);
+    document.getElementById("mobileLogoutBtn").addEventListener("click", logout);
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-link").forEach(a => {
+      a.addEventListener("click", () => document.getElementById("mobileMenu").classList.add("hidden"));
+    });
+
+    document.getElementById("prevNomBtn").addEventListener("click", () => {
+      carouselIndex = (carouselIndex - 1 + CAROUSEL_NOMINATIONS.length) % CAROUSEL_NOMINATIONS.length;
+      renderCarousel();
+    });
+    document.getElementById("nextNomBtn").addEventListener("click", () => {
+      carouselIndex = (carouselIndex + 1) % CAROUSEL_NOMINATIONS.length;
+      renderCarousel();
+    });
+    document.getElementById("replayPreloaderBtn").addEventListener("click", () => runPreloader(1600));
+
+    spawnEmbers();
+    renderUserGrid();
+    renderCarousel();
+    renderAllGrid();
+    renderFAQ();
+    applyUserUI();
+    fetchProposals();
+    runPreloader(1200);
   </script>
 </body>
 </html>
