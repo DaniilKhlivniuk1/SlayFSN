@@ -65,6 +65,26 @@
     </defs>
   </svg>
 
+  <!-- EDGE DECOR -->
+  <div class="hidden lg:block fixed inset-0 pointer-events-none z-10 overflow-hidden">
+    <div class="absolute -left-16 top-[28%] w-56 h-80 float-slow opacity-90 blur-[1.2px]">
+      <svg viewBox="0 0 220 320" class="w-full h-full">
+        <path d="M0,20 L65,55 L95,120 L145,165 L120,235 L75,285 L0,310 Z" fill="#120604" stroke="#3d1409" stroke-width="1.5"/>
+        <polygon points="48,110 88,65 110,132 72,158" fill="url(#pinkCrystal)" opacity="0.9"/>
+        <polygon points="72,158 128,125 138,162 84,185" fill="url(#rubyCrystal)" opacity="0.92"/>
+        <polygon points="32,165 62,140 70,192 28,198" fill="url(#amberFacet)" opacity="0.85"/>
+      </svg>
+    </div>
+    <div class="absolute -right-16 top-[56%] w-56 h-80 float-slow-delayed opacity-85 blur-[1.6px]">
+      <svg viewBox="0 0 220 320" class="w-full h-full">
+        <path d="M220,10 L145,50 L110,115 L75,180 L105,250 L160,300 L220,315 Z" fill="#100503" stroke="#3b1207" stroke-width="1.5"/>
+        <polygon points="150,120 112,72 96,138 134,162" fill="url(#rubyCrystal)" opacity="0.9"/>
+        <polygon points="134,162 84,145 78,186 128,196" fill="url(#amberFacet)" opacity="0.88"/>
+        <polygon points="168,185 136,166 130,218 175,222" fill="url(#pinkCrystal)" opacity="0.82"/>
+      </svg>
+    </div>
+  </div>
+
   <!-- PRELOADER -->
   <div id="preloader" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#050303]">
     <div class="preloader-aura pointer-events-none absolute w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] rounded-full blur-2xl"></div>
@@ -87,7 +107,7 @@
       <div class="relative z-10 flex flex-col items-center justify-center text-center pointer-events-none select-none">
         <div class="brand-capsule px-3 py-0.5 rounded-full flex items-center gap-1.5 mb-1">
           <span class="font-slay italic font-black text-[10px] sm:text-xs text-white tracking-wider">FSN</span>
-          <span class="w-2 h-2 rounded-full bg-[#ff5500]"></span>
+          <span class="w-2 h-2 rounded-full bg-[#ff5500] shadow-[0_0_8px_#ff5500]"></span>
         </div>
         <div class="slay-wordmark text-4xl sm:text-5xl text-slay-orange leading-none">SLAY</div>
       </div>
@@ -122,7 +142,7 @@
           <label for="passwordInput" class="block text-xs uppercase tracking-widest text-orange-300/80 mb-1.5 font-semibold">Пароль для <span id="selectedUserNameLabel" class="text-white">...</span></label>
           <input id="passwordInput" type="password" placeholder="Введи пароль..." autocomplete="off" class="w-full rounded-xl bg-black/80 border border-orange-500/45 px-4 py-3 text-white placeholder-orange-200/30 focus:outline-none focus:border-orange-400 transition" />
         </div>
-        <div id="loginError" class="hidden rounded-xl bg-red-950/85 border border-red-500/80 px-4 py-2.5 text-center text-sm font-bold text-red-400">Неверный пароль</div>
+        <div id="loginError" class="hidden rounded-xl bg-red-950/85 border border-red-500/80 px-4 py-2.5 text-center text-sm font-bold text-red-400">Идт нахуй, не угадал</div>
         <button type="submit" class="w-full glow-btn py-3.5 rounded-xl font-display uppercase tracking-wider text-sm sm:text-base text-white cursor-pointer">Войти</button>
       </form>
     </div>
@@ -206,7 +226,7 @@
       </div>
       <div class="relative z-20 -mt-4 sm:-mt-8">
         <p class="font-display text-lg sm:text-2xl md:text-3xl text-white tracking-[0.22em] uppercase">Главная премия года</p>
-        <p class="font-slay text-base sm:text-xl text-orange-100 tracking-[0.28em] mt-2">28.12.26</p>
+        <p class="font-slay text-base sm:text-xl text-orange-100 tracking-[0.28em] mt-2">18.12.26</p>
       </div>
     </section>
 
@@ -297,13 +317,13 @@
       <div class="max-w-5xl mx-auto text-center">
         <h2 class="font-display text-3xl sm:text-4xl text-slay-orange uppercase tracking-[0.14em] mb-10">Больше номинаций</h2>
         <div class="flex items-center justify-center gap-4 sm:gap-10">
-          <button id="prevNomBtn" type="button" class="carousel-arrow w-11 h-11 flex items-center justify-center text-white font-bold cursor-pointer">‹</button>
+          <button id="prevNomBtn" type="button" class="carousel-arrow w-11 h-11 flex items-center justify-center text-white font-bold cursor-pointer" title="Предыдущая">‹</button>
           <div class="obsidian-card rounded-3xl px-8 py-7 w-72 sm:w-96 text-center">
             <div id="carouselCounter" class="font-slay text-xs text-orange-400 tracking-[0.25em] mb-2">01 / 20</div>
             <div id="carouselTitle" class="font-display text-2xl sm:text-3xl text-white uppercase">Завоз года</div>
-            <div class="text-xs text-orange-200/65 mt-2">FSN SLAY 2026</div>
+            <div class="text-xs text-orange-200/65 mt-2">Голосование скоро откроется</div>
           </div>
-          <button id="nextNomBtn" type="button" class="carousel-arrow carousel-arrow-right w-11 h-11 flex items-center justify-center text-white font-bold cursor-pointer">›</button>
+          <button id="nextNomBtn" type="button" class="carousel-arrow carousel-arrow-right w-11 h-11 flex items-center justify-center text-white font-bold cursor-pointer" title="Следующая">›</button>
         </div>
       </div>
     </section>
@@ -442,15 +462,34 @@
       }
     }
 
-    const UK={"Предложить":"Запропонувати","Номинации":"Номінації","Этап 1":"Етап 1","Вопрос-ответ":"Питання-відповіді","Сменить аккаунт":"Змінити акаунт","Главная премия года":"Головна премія року","Этап 1 из 2":"Етап 1 з 2","Подключение к облаку...":"Підключення до хмари...","Облако: онлайн":"Хмара: онлайн","Локальный кэш":"Локальний кеш","Предложить номинацию":"Запропонувати номінацію","Отправить номинацию":"Надіслати номінацію","Уже предложено":"Вже запропоновано","Шеф года":"Шеф року","Королева года":"Королева року","Лучшая работа Арт магистра":"Тарас Шевченко","Повторить загрузку":"Повторити завантаження","FSN SLAY 2026 • Цифровая природа":"FSN SLAY 2026 • Тарас Шевченко"};
-    const DE={"Предложить":"Vorschlagen","Номинации":"Nominierungen","Этап 1":"Phase 1","Вопрос-ответ":"Fragen & Antworten","Сменить аккаунт":"Konto wechseln","Главная премия года":"Der Hauptpreis des Jahres","Этап 1 из 2":"Phase 1 von 2","Подключение к облаку...":"Verbindung zur Cloud...","Облако: онлайн":"Cloud: online","Локальный кэш":"Lokaler Cache","Предложить номинацию":"Nominierung vorschlagen","Отправить номинацию":"Nominierung absenden","Уже предложено":"Bereits vorgeschlagen","Повторить загрузку":"Ladevorgang wiederholen"};
-    const IT_HE_FOOTER={"Номинации":"Candidature · מועמדויות","Этап 1":"Fase 1 · שלב 1","Вопрос-ответ":"Domande e risposte · שאלות ותשובות","Повторить загрузку":"Ricarica · טען מחדש","FSN SLAY 2026 • Цифровая природа":"FSN SLAY 2026 • Natura digitale • טבע דיגיטלי"};
+    const UK={
+      "Предложить":"Запропонувати","Номинации":"Номінації","Этап 1":"Етап 1","Вопрос-ответ":"Питання-відповіді",
+      "Сменить аккаунт":"Змінити акаунт","Главная премия года":"Головна премія року","Этап 1 из 2":"Етап 1 з 2",
+      "Подключение к облаку...":"Підключення до хмари...","Облако: онлайн":"Хмара: онлайн","Локальный кэш":"Локальний кеш",
+      "Предложить номинацию":"Запропонувати номінацію","Отправить номинацию":"Надіслати номінацію",
+      "Уже предложено":"Вже запропоновано","Шеф года":"Шеф року","Королева года":"Королева року",
+      "Больше номинаций":"Більше номінацій","Голосование скоро откроется":"Голосування скоро відкриється",
+      "Повторить загрузку":"Повторити завантаження","FSN SLAY 2026 • Цифровая природа":"FSN SLAY 2026 • Цифрова природа"
+    };
+    const DE={
+      "Предложить":"Vorschlagen","Номинации":"Nominierungen","Этап 1":"Phase 1","Вопрос-ответ":"Fragen & Antworten",
+      "Сменить аккаунт":"Konto wechseln","Главная премия года":"Der Hauptpreis des Jahres","Этап 1 из 2":"Phase 1 von 2",
+      "Подключение к облаку...":"Verbindung zur Cloud...","Облако: онлайн":"Cloud: online","Локальный кэш":"Lokaler Cache",
+      "Предложить номинацию":"Nominierung vorschlagen","Отправить номинацию":"Nominierung absenden",
+      "Уже предложено":"Bereits vorgeschlagen","Больше номинаций":"Mehr Nominierungen",
+      "Голосование скоро откроется":"Abstimmung startet bald","Повторить загрузку":"Ladevorgang wiederholen"
+    };
+    const IT_HE_FOOTER={
+      "Номинации":"Candidature · מועמדויות","Этап 1":"Fase 1 · שלב 1","Вопрос-ответ":"Domande e risposte · שאלות ותשובות",
+      "Повторить загрузку":"Ricarica · טען מחדש","FSN SLAY 2026 • Цифровая природа":"FSN SLAY 2026 • Natura digitale • טבע דיגיטלי"
+    };
 
     function dimon(){
       i18n(document.body,UK,[]);
       document.documentElement.lang='uk';
       make('','pz-ua');
       const foot=$q('footer');
+
       const kids=make(`<div class="pz-btn" style="font-size:36px;line-height:1"><span class="pz-k">👦</span><span class="pz-k">👧</span></div><div class="pz-cap">Діти</div>`,'pz-bl',foot);
       let kc=0;
       kids.querySelector('.pz-btn').onclick=()=>{
@@ -459,14 +498,20 @@
         ks.forEach(k=>{k.textContent='😭';k.classList.add('pz-cry');});
         setTimeout(()=>{ks[0].textContent='👦';ks[1].textContent='👧';ks.forEach(k=>k.classList.remove('pz-cry'));},900);
         say(kids,pick(['Уааа! 😭','Мамо!!! 😭','Ііііі… 😭']),1400);
-        if(kc>=10){kc=0;modal('🚔','Не чіпай дітей!','Я розумію, це складно, але вони можуть подати до поліції. Краще не треба.','Добре, пробач');}
+        if(kc>=10){kc=0;modal('🚔','Не чіпай дітей!','Пожалуйста, не трогай детей. Я понимаю, это сложно, но они могут подать в полицию, так что лучше не надо.','Добре, пробач');}
       };
-      const rc=make(`<div class="pz-btn" style="font-size:34px;line-height:1">🦝🦝<span style="font-size:22px">🦝</span></div><div class="pz-cap">Родина єнотів</div>`,'pz-br',foot);
+
+      const rc=make(`<div class="pz-btn" style="font-size:34px;line-height:1">🚐🚐<span style="font-size:22px">🚐</span></div><div class="pz-cap">Сім'я циган</div>`,'pz-br',foot);
       let money=0;
       rc.querySelector('.pz-btn').onclick=()=>{
-        money+=10;
-        if(money>=100){money=0;say(rc,'-100 $',1600);modal('💸','У вас закінчилися гроші','Вас пограбували! Більше не зможете купувати собі ділдаки.','Ех...');}
-        else say(rc,`-${money} $`,1400);
+        money = money === 0 ? -10 : money * 2;
+        if(money <= -100){
+          money = 0;
+          say(rc,'-100 $',1600);
+          modal('💸','У вас закончились деньги','Вас обокрали, больше не сможете себе покупать дилдаки.','Ех...');
+        } else {
+          say(rc,`${money} $`,1400);
+        }
       };
     }
 
@@ -488,17 +533,17 @@
       btcTimer=setInterval(()=>{prev=p;p=Math.max(500,p*(1+(Math.random()-.48)*0.02));h.push(p);if(h.length>40)h.shift();draw();},600);
 
       const r=make(`<div class="pz-btn" style="font-size:46px;line-height:1">🐓</div>`,'pz-fl');
-      r.querySelector('.pz-btn').onclick=()=>say(r,pick(['Kikeriki!','Bombe auf B!','Ich liebe Würstchen!','Na Dimoooon!']),2200);
+      r.querySelector('.pz-btn').onclick=()=>say(r,pick(['Bombe auf B!','Ich liebe Würstchen!','Tsypa Tsypa!','Nu Dimoooon!']),2200);
 
       const inner=$q('footer .max-w-4xl');
       const w=document.createElement('div'); w.className='pz-el'; w.style.marginTop='20px';
-      w.innerHTML=`<button class="pz-bigbtn">🚆 Verspätungen abschieben</button><div class="pz-cnt" style="margin-top:8px;font-size:13px;color:#ffb066;min-height:20px"></div>`;
+      w.innerHTML=`<button class="pz-bigbtn">Депортировать турков</button><div class="pz-cnt" style="margin-top:8px;font-size:13px;color:#ffb066;min-height:20px">0</div>`;
       inner.appendChild(w);
       let n=0; const cnt=w.querySelector('.pz-cnt');
       w.querySelector('button').onclick=()=>{
-        n++; cnt.textContent=`Verspätung: -${n} Min.`;
-        if(n===10) showToast('Es gibt weniger Verspätungen!');
-        if(n===20) showToast('Jetzt ist die Bahn pünktlich!');
+        n-=1; cnt.textContent=`${n}`;
+        if(n===-10) showToast('Стало меньше донеров');
+        if(n===-20) showToast('Теперь немецкий — самый разговариваемый язык в Германии');
       };
     }
 
@@ -507,7 +552,7 @@
       i18n(foot,IT_HE_FOOTER,[]);
       make('','pz-tri');
       const face=make(`<div class="pz-btn"><svg viewBox="0 0 70 70" width="64" height="64"><rect x="6" y="6" width="58" height="58" rx="6" fill="#f2c9a5" stroke="#8a5a2b" stroke-width="3"/><rect x="12" y="29" width="46" height="13" rx="3" fill="#111"/><path d="M24,53 Q35,60 46,53" stroke="#7a2b12" stroke-width="3" fill="none"/></svg></div><div class="pz-cap">MORGENSHTERN</div>`,'pz-bl',foot);
-      face.querySelector('.pz-btn').onclick=()=>say(face,pick(['האדמינים מביאים לך מזל 🍀','יאללה, שים לייק!','נתניהו קדימה']),2400);
+      face.querySelector('.pz-btn').onclick=()=>say(face,pick(['אדמינים מביאים לך מזל','תתרום לישראל','חינם ישראל 666','נתניהו קדימה']),2400);
 
       const faq=$q('#faq'); faq.style.position='relative';
       const bars=`<svg viewBox="0 0 120 90"><polygon points="10,56 50,56 58,76 2,76" fill="url(#goldBase)"/><polygon points="36,32 76,32 84,52 28,52" fill="url(#goldBase)"/></svg>`;
@@ -517,7 +562,7 @@
       faq.insertBefore(row,$q('#faqAccordion'));
 
       const pz=make(`<div class="pz-btn" style="font-size:54px;line-height:1">🍕</div>`,'pz-fr');
-      pz.querySelector('.pz-btn').onclick=()=>{say(pz,pick(['Come puoi non amare il mio formaggio?','Benito, Benito avanti!']),3400);rain(['🍕','🍝','🇮🇹'],8);};
+      pz.querySelector('.pz-btn').onclick=()=>{say(pz,pick(['Как ты можешь не любить мой сыр? Ты точно не внук деда Наварро!','Benito, Benito avanti!']),3400);rain(['🍕','🍝','🇮🇹'],8);};
     }
 
     function kirill(){
@@ -525,7 +570,7 @@
       const kb=make(`<div class="pz-btn"><svg class="pz-kb" viewBox="0 0 80 80" width="64" height="64"><circle cx="40" cy="42" r="32" fill="#e9a23b" stroke="#a86417" stroke-width="3"/><circle cx="29" cy="40" r="4.5" fill="#fff"/><circle cx="51" cy="40" r="4.5" fill="#fff"/><circle cx="30" cy="41" r="2.2" fill="#222"/><circle cx="52" cy="41" r="2.2" fill="#222"/><path d="M30,57 Q40,50 50,57" stroke="#7a3b0a" stroke-width="2.5" fill="none"/></svg></div><div class="pz-cap">Колобок</div>`,'pz-bl',foot);
       kb.querySelector('.pz-btn').onclick=()=>{
         const s=kb.querySelector('.pz-kb'); s.classList.remove('pz-roll'); void s.getBoundingClientRect(); s.classList.add('pz-roll');
-        say(kb,'Как ты мог меня променять?..',2800);
+        say(kb,'Как ты мог меня променять?!',2800);
       };
       const as=make(`<div class="pz-btn" style="font-size:54px">🧝‍♀️</div><div class="pz-cap">Астольфо</div><div class="pz-bounce">👇</div>`,'pz-ic');
       const faq=$q('#faq'); faq.insertBefore(as,$q('#faqAccordion'));
@@ -725,10 +770,26 @@
     function renderFAQ() {
       const items = [
         { q: "КОГДА ОТКРОЕТСЯ ГОЛОСОВАНИЕ?", a: "После того как все 5 участников предложат свои дополнительные номинации (Этап 1)." },
-        { q: "СКОЛЬКО НОМИНАЦИЙ МОЖНО ПРЕДЛОЖИТЬ?", a: "Каждый участник FSN может добавить строго одну свою номинацию." }
+        { q: "СКОЛЬКО НОМИНАЦИЙ МОЖНО ПРЕДЛОЖИТЬ?", a: "Каждый участник FSN может добавить строго одну свою номинацию." },
+        { q: "НАСКОЛЬКО ПРЕМИЯ ЧЕСТНАЯ?", a: "Все заранее куплено и вся премия отмыв денег 322" },
+        { q: "А МНЕ ЗА ЭТО ЧТО-ТО БУДЕТ?", a: "Ничего не будет, просто почет и бесконечный респект" },
+        { q: "А ЕСЛИ Я ВЛЮБИЛСЯ В КОРОЛЕВУ ГОДА?", a: "Попросить Димона о благословении" }
       ];
       document.getElementById("faqAccordion").innerHTML = items.map((item, idx) => `<div class="faq-line py-4"><button type="button" class="faq-toggle w-full flex items-center justify-between text-left font-semibold text-sm sm:text-base text-white cursor-pointer" data-idx="${idx}"><span>${item.q}</span><span class="text-orange-400 ml-3">+</span></button><div id="faqAns-${idx}" class="hidden text-xs sm:text-sm text-orange-100/70 pt-2.5">${item.a}</div></div>`).join("");
       document.querySelectorAll(".faq-toggle").forEach(btn => btn.addEventListener("click", () => document.getElementById(`faqAns-${btn.dataset.idx}`).classList.toggle("hidden")));
+    }
+
+    function spawnEmbers() {
+      const box = document.getElementById("embersContainer");
+      for (let i = 0; i < 18; i++) {
+        const s = document.createElement("span");
+        s.className = "ember";
+        s.style.left = `${Math.random() * 100}%`;
+        s.style.bottom = `${Math.random() * 25}%`;
+        s.style.animationDuration = `${4 + Math.random() * 5}s`;
+        s.style.animationDelay = `${Math.random() * 4}s`;
+        box.appendChild(s);
+      }
     }
 
     function runPreloader(duration = 900) {
@@ -784,6 +845,7 @@
     document.getElementById("nextNomBtn").addEventListener("click", () => { carouselIndex = (carouselIndex + 1) % CAROUSEL_NOMINATIONS.length; updateCarousel(); });
     document.getElementById("replayPreloaderBtn").addEventListener("click", () => runPreloader(1100));
 
+    spawnEmbers();
     renderUserGrid();
     updateCarousel();
     renderGrid();
