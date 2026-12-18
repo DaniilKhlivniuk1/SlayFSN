@@ -308,7 +308,7 @@
             <h3 class="font-display text-2xl sm:text-3xl text-slay-orange uppercase tracking-[0.16em] mt-2">Королева года</h3>
             <p class="font-slay text-[11px] uppercase tracking-[0.28em] text-orange-300/60 mt-1">SLAY QUEEN</p>
           </div>
-        </div>
+       </div>
       </div>
     </section>
 
@@ -350,7 +350,7 @@
     </div>
   </footer>
 
-  <!-- FSN PERSONAS (без лимона и оверлея) -->
+  <!-- FSN PERSONAS -->
   <style>
   .pz-btn{cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform .15s;display:inline-block}
   .pz-btn:active{transform:scale(.88)}
@@ -597,9 +597,6 @@
       if(btcTimer){clearInterval(btcTimer);btcTimer=null;}
       document.documentElement.lang='ru';
       document.querySelectorAll('.pz-el').forEach(e=>e.remove());
-      if(window.__BASE_BOLT && window._ICONS){
-        window._ICONS.bolt=window.__BASE_BOLT;
-      }
       const f={dimon,mike,egor,kirill,danya}[u && u.id];
       if(f) f();
       if(typeof window.renderGrid==='function') window.renderGrid();
@@ -632,9 +629,14 @@
     ];
     const CAROUSEL_NOMINATIONS = MAIN_NOMINATIONS.slice(2);
 
-    const BASE_BOLT = `<polygon points="58,12 22,66 56,66 50,108 98,52 62,52"/>`;
-    window.__BASE_BOLT = BASE_BOLT;
-    window._ICONS = { bolt: BASE_BOLT };
+    const NOM_ICONS = [
+      "👑","👸","🚚","🛠️","🎨","🎯",
+      "🗺️","⏳","🕊️","🤡","😂","💼",
+      "😈","🎈","💥","📢","🤝","😱",
+      "📶","📜","🛋️","🤬"
+    ];
+
+    window._ICONS = { bolt: `<polygon points="58,12 22,66 56,66 50,108 98,52 62,52"/>` };
 
     let selectedUser = USERS[0].name;
     let currentUser = localStorage.getItem("fsn_slay_current_user_2026") || null;
@@ -759,7 +761,15 @@
     }
 
     function renderGrid() {
-      document.getElementById("allNominationsGrid").innerHTML = MAIN_NOMINATIONS.map((name, i) => `<div class="nom-grid-card rounded-2xl p-4 flex items-center justify-between"><div><div class="text-[10px] font-slay text-orange-400/80">#${String(i + 1).padStart(2, "0")}</div><div class="font-bold text-sm text-white mt-0.5">${name}</div></div><div class="w-7 h-7 flex items-center justify-center"><svg viewBox="0 0 120 120" class="w-6 h-6 text-orange-400" fill="currentColor">${window._ICONS.bolt}</svg></div></div>`).join("");
+      document.getElementById("allNominationsGrid").innerHTML = MAIN_NOMINATIONS.map((name, i) => `
+        <div class="nom-grid-card rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <div class="text-[10px] font-slay text-orange-400/80">#${String(i + 1).padStart(2, "0")}</div>
+            <div class="font-bold text-sm text-white mt-0.5">${name}</div>
+          </div>
+          <div class="w-8 h-8 flex items-center justify-center text-xl select-none">${NOM_ICONS[i] || "⚡"}</div>
+        </div>
+      `).join("");
     }
     window.renderGrid = renderGrid;
     window.updateCarousel = updateCarousel;
