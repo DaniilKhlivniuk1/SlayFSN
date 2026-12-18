@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FSN SLAY 2026 — Главная премия года</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Orbitron, Russo One -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Russo+One&display=swap" rel="stylesheet" />
@@ -36,11 +38,15 @@
       background: linear-gradient(180deg, #ff9922, #a81c04);
       border-radius: 9999px;
     }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #ffbb44, #ff4400);
+    }
 
     .font-slay {
       font-family: 'Orbitron', 'Russo One', sans-serif;
       letter-spacing: 0.04em;
     }
+
     .font-display {
       font-family: 'Russo One', 'Orbitron', sans-serif;
       letter-spacing: 0.06em;
@@ -92,6 +98,7 @@
     .floating-ticket-btn:hover {
       background: rgba(45, 16, 4, 0.96);
       border-color: #ff9933;
+      box-shadow: -8px 0 32px rgba(255, 100, 0, 0.52);
       padding-right: 1.5rem;
     }
 
@@ -128,7 +135,12 @@
       clip-path: polygon(25% 0%, 100% 0%, 75% 50%, 100% 100%, 25% 100%, 0% 50%);
       background: linear-gradient(135deg, #ff4d00 0%, #800b00 100%);
       border: 1px solid #ff9944;
-      transition: transform 0.2s ease;
+      box-shadow: 0 0 16px rgba(255, 65, 0, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .carousel-arrow:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 24px rgba(255, 110, 0, 0.85);
     }
     .carousel-arrow-right {
       clip-path: polygon(0% 0%, 75% 0%, 100% 50%, 75% 100%, 0% 100%, 25% 50%);
@@ -164,7 +176,7 @@
     }
     .ember {
       position: absolute; width: 3px; height: 3px; border-radius: 50%;
-      background: #ffaa33; box-shadow: 0 0 8px #ff6600;
+      background: #ffaa33; box-shadow: 0 0 8px #ff6600, 0 0 14px #ffaa00;
       pointer-events: none; animation: floatEmber linear infinite;
     }
 
@@ -183,7 +195,7 @@
     }
     .crown-card:hover .crown-glow {
       transform: translateY(-8px) scale(1.04);
-      filter: drop-shadow(0 0 42px rgba(255, 110, 0, 0.85));
+      filter: drop-shadow(0 0 42px rgba(255, 110, 0, 0.85)) drop-shadow(0 16px 36px rgba(0, 0, 0, 0.95));
     }
   </style>
 </head>
@@ -197,10 +209,22 @@
         <stop offset="65%" stop-color="#c91d08" />
         <stop offset="100%" stop-color="#400401" />
       </linearGradient>
+      <linearGradient id="crimsonDeep" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ff4d1a" />
+        <stop offset="50%" stop-color="#9e0e06" />
+        <stop offset="100%" stop-color="#2b0301" />
+      </linearGradient>
       <linearGradient id="amberFacet" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#fff4bf" />
         <stop offset="40%" stop-color="#ff8c00" />
         <stop offset="100%" stop-color="#7a1503" />
+      </linearGradient>
+      <linearGradient id="goldBase" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#6b1a02" />
+        <stop offset="30%" stop-color="#ff8800" />
+        <stop offset="50%" stop-color="#ffd966" />
+        <stop offset="70%" stop-color="#ff6600" />
+        <stop offset="100%" stop-color="#4d0d02" />
       </linearGradient>
       <linearGradient id="darkShard" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#ff4d00" />
@@ -214,13 +238,14 @@
     </defs>
   </svg>
 
-  <!-- EDGE ROCKS -->
+  <!-- FLOATING EDGE DECOR -->
   <div class="hidden lg:block fixed inset-0 pointer-events-none z-10 overflow-hidden">
     <div class="absolute -left-16 top-[28%] w-56 h-80 float-slow opacity-90 blur-[1.2px]">
       <svg viewBox="0 0 220 320" class="w-full h-full">
         <path d="M0,20 L65,55 L95,120 L145,165 L120,235 L75,285 L0,310 Z" fill="#120604" stroke="#3d1409" stroke-width="1.5" />
         <polygon points="48,110 88,65 110,132 72,158" fill="url(#pinkCrystal)" opacity="0.9" />
         <polygon points="72,158 128,125 138,162 84,185" fill="url(#rubyCrystal)" opacity="0.92" />
+        <polygon points="32,165 62,140 70,192 28,198" fill="url(#amberFacet)" opacity="0.85" />
       </svg>
     </div>
     <div class="absolute -right-16 top-[56%] w-56 h-80 float-slow-delayed opacity-85 blur-[1.6px]">
@@ -228,6 +253,7 @@
         <path d="M220,10 L145,50 L110,115 L75,180 L105,250 L160,300 L220,315 Z" fill="#100503" stroke="#3b1207" stroke-width="1.5" />
         <polygon points="150,120 112,72 96,138 134,162" fill="url(#rubyCrystal)" opacity="0.9" />
         <polygon points="134,162 84,145 78,186 128,196" fill="url(#amberFacet)" opacity="0.88" />
+        <polygon points="168,185 136,166 130,218 175,222" fill="url(#pinkCrystal)" opacity="0.82" />
       </svg>
     </div>
   </div>
@@ -239,13 +265,13 @@
       <svg viewBox="0 0 400 400" class="w-full h-full absolute inset-0">
         <g class="preloader-ring-outer">
           <polygon points="182,36 208,26 226,44 214,62 186,58" fill="#1a0906" stroke="#4d180a" stroke-width="1.2" />
-          <polygon points="248,48 266,34 260,64 244,68" fill="url(#rubyCrystal)" />
-          <polygon points="274,64 316,58 334,88 310,112 276,94" fill="#140705" stroke="#5e210d" />
-          <polygon points="348,196 376,204 358,224 342,212" fill="url(#amberFacet)" />
-          <polygon points="322,248 362,256 352,298 308,290 302,262" fill="#160604" stroke="#631b0b" />
-          <polygon points="132,324 156,312 148,346 126,340" fill="url(#rubyCrystal)" />
-          <polygon points="40,192 64,174 72,214 48,224" fill="url(#amberFacet)" />
-          <polygon points="122,56 154,48 164,74 132,82" fill="url(#rubyCrystal)" />
+          <polygon points="248,48 266,34 260,64 244,68" fill="url(#rubyCrystal)" stroke="#ffaa44" stroke-width="0.8" />
+          <polygon points="274,64 316,58 334,88 310,112 276,94" fill="#140705" stroke="#5e210d" stroke-width="1.2" />
+          <polygon points="348,196 376,204 358,224 342,212" fill="url(#amberFacet)" stroke="#ffe080" stroke-width="0.8" />
+          <polygon points="322,248 362,256 352,298 308,290 302,262" fill="#160604" stroke="#631b0b" stroke-width="1.2" />
+          <polygon points="132,324 156,312 148,346 126,340" fill="url(#rubyCrystal)" stroke="#ff9933" stroke-width="0.8" />
+          <polygon points="40,192 64,174 72,214 48,224" fill="url(#amberFacet)" stroke="#ffcc66" stroke-width="0.8" />
+          <polygon points="122,56 154,48 164,74 132,82" fill="url(#rubyCrystal)" stroke="#ffd280" stroke-width="0.8" />
         </g>
         <g class="preloader-ring-inner" opacity="0.88">
           <polygon points="196,74 206,62 212,78 202,86" fill="url(#rubyCrystal)" />
@@ -258,7 +284,7 @@
       <div class="relative z-10 flex flex-col items-center justify-center text-center pointer-events-none select-none">
         <div class="brand-capsule px-3 py-0.5 rounded-full flex items-center gap-1.5 mb-1">
           <span class="font-slay italic font-black text-[10px] sm:text-xs text-white tracking-wider">FSN</span>
-          <span class="w-2 h-2 rounded-full bg-[#ff5500]"></span>
+          <span class="w-2 h-2 rounded-full bg-[#ff5500] shadow-[0_0_8px_#ff5500]"></span>
         </div>
         <div class="slay-wordmark text-4xl sm:text-5xl text-slay-orange leading-none">SLAY</div>
       </div>
@@ -272,7 +298,7 @@
 
   <!-- FLOATING RIGHT CTA -->
   <a href="#propose" class="floating-ticket-btn fixed right-0 top-1/2 -translate-y-1/2 z-40 rounded-l-xl px-3 sm:px-4 py-3 flex flex-col items-center justify-center gap-1 cursor-pointer group">
-    <svg class="w-4 h-4 text-orange-400" viewBox="0 0 24 24" fill="currentColor">
+    <svg class="w-4 h-4 text-orange-400 group-hover:scale-110 transition" viewBox="0 0 24 24" fill="currentColor">
       <polygon points="12,2 20,12 12,22 4,12" />
     </svg>
     <span class="text-[9px] sm:text-[10px] font-display uppercase tracking-[0.14em] text-orange-300 leading-tight text-center">
@@ -300,7 +326,7 @@
             Пароль для <span id="selectedUserNameLabel" class="text-white">...</span>
           </label>
           <input id="passwordInput" type="password" placeholder="Введи пароль..." autocomplete="off"
-            class="w-full rounded-xl bg-black/80 border border-orange-500/45 px-4 py-3 text-white placeholder-orange-200/30 focus:outline-none focus:border-orange-400 transition" />
+            class="w-full rounded-xl bg-black/80 border border-orange-500/45 px-4 py-3 text-white placeholder-orange-200/30 focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-500/35 transition" />
         </div>
 
         <div id="loginError" class="hidden rounded-xl bg-red-950/85 border border-red-500/80 px-4 py-2.5 text-center text-sm font-bold text-red-400">
@@ -350,7 +376,7 @@
       <div class="w-9 md:hidden"></div>
       <a href="#top" class="brand-capsule px-4 sm:px-5 py-1 rounded-full flex items-center gap-2">
         <span class="font-slay italic font-black text-white text-sm sm:text-base tracking-wider">FSN</span>
-        <span class="w-3.5 h-3.5 rounded-full bg-[#ff5500]"></span>
+        <span class="w-3.5 h-3.5 rounded-full bg-[#ff5500] shadow-[0_0_10px_#ff5500]"></span>
       </a>
       <div class="hidden md:flex items-center gap-3">
         <button id="openAdminBtn" class="hidden px-2.5 py-1 rounded border border-amber-400/70 bg-amber-500/15 text-amber-300 text-[10px] font-bold uppercase tracking-widest hover:bg-amber-500/25 cursor-pointer">АДМИН</button>
@@ -387,6 +413,9 @@
       <svg class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-44 sm:h-64 z-10" viewBox="0 0 1440 280" preserveAspectRatio="none">
         <path fill="#0a0403" d="M0,280 L0,60 L75,95 L155,40 L235,130 L325,165 L440,210 L570,225 L720,240 L890,222 L1015,180 L1145,145 L1255,70 L1355,105 L1440,55 L1440,280 Z" />
         <path fill="#050303" d="M0,280 L0,145 L120,175 L250,215 L410,235 L620,255 L860,250 L1080,220 L1260,165 L1440,140 L1440,280 Z" />
+        <path d="M90,260 L118,195 L108,162 M1318,265 L1305,200 L1322,150" stroke="#ff6a00" stroke-width="1.5" stroke-opacity="0.45" fill="none" />
+        <polygon points="105,160 116,132 128,162" fill="url(#rubyCrystal)" opacity="0.95" />
+        <polygon points="1310,152 1322,118 1335,155" fill="url(#rubyCrystal)" opacity="0.95" />
       </svg>
       <div class="relative z-20 mb-2 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-black/55 border border-orange-400/50 backdrop-blur text-[11px] sm:text-xs font-semibold text-orange-100 tracking-wide">
         <span id="heroUserEmoji">🔥</span>
@@ -394,15 +423,19 @@
       </div>
       <div class="relative w-72 sm:w-96 md:w-[440px] h-72 sm:h-96 md:h-[440px] flex items-center justify-center float-slow z-10">
         <svg viewBox="0 0 420 420" class="w-full h-full drop-shadow-[0_0_55px_rgba(255,115,0,0.8)]">
+          <ellipse cx="210" cy="215" rx="135" ry="155" fill="#ff6a00" opacity="0.22" />
           <polygon points="105,155 155,195 175,355 115,340 82,235" fill="url(#darkShard)" stroke="#ff9933" stroke-opacity="0.55" stroke-width="1.2" />
           <polygon points="315,148 340,235 305,345 245,355 262,195" fill="url(#rubyCrystal)" stroke="#ffcc66" stroke-opacity="0.55" stroke-width="1.2" />
           <polygon points="210,18 262,125 250,335 210,378 170,335 158,125" fill="url(#rubyCrystal)" stroke="#ffe099" stroke-opacity="0.7" stroke-width="1.6" />
           <polygon points="210,18 210,378 170,335 158,125" fill="url(#amberFacet)" opacity="0.6" />
+          <polygon points="210,18 262,125 210,170" fill="#fff6c4" opacity="0.55" />
+          <polygon points="135,245 182,300 160,372 118,342" fill="url(#amberFacet)" opacity="0.95" stroke="#ffdd99" stroke-opacity="0.5" />
+          <polygon points="278,240 302,340 258,376 238,298" fill="url(#darkShard)" opacity="0.95" stroke="#ffaa55" stroke-opacity="0.45" />
         </svg>
         <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none pt-12 sm:pt-16">
           <div class="hero-capsule px-4 sm:px-5 py-1 rounded-full flex items-center gap-2 mb-1.5">
             <span class="font-slay italic font-black text-xs sm:text-sm text-white tracking-widest">FSN</span>
-            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-white"></span>
+            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-white shadow-[0_0_10px_#fff]"></span>
           </div>
           <h1 class="slay-wordmark text-6xl sm:text-8xl md:text-9xl text-white leading-none select-none">SLAY</h1>
         </div>
@@ -417,11 +450,11 @@
     <section id="propose" class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
       <div class="text-center mb-10">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-950/70 border border-orange-500/45 text-orange-300 text-[11px] font-bold uppercase tracking-[0.18em] mb-3">
-          <span>Этап 1 из 2</span><span>•</span><span id="syncStatusLabel">Облако: синхронизация...</span>
+          <span>Этап 1 из 2</span><span>•</span><span id="syncStatusLabel">Проверка облака...</span>
         </div>
         <h2 class="font-display text-3xl sm:text-4xl text-slay-orange uppercase tracking-[0.1em]">Предложить номинацию</h2>
         <p class="text-xs sm:text-sm text-orange-100/70 mt-2 max-w-lg mx-auto">
-          Каждый участник FSN может предложить <strong class="text-white">только одну</strong> свою номинацию. Общая база для всех устройств.
+          Каждый участник FSN может предложить <strong class="text-white">только одну</strong> свою номинацию.
         </p>
       </div>
 
@@ -432,14 +465,14 @@
               <div>
                 <label for="nomTitleInput" class="block text-xs uppercase tracking-widest text-orange-300 font-semibold mb-1.5">Название номинации *</label>
                 <input id="nomTitleInput" type="text" required maxlength="60" placeholder="Например: Главный клоун года"
-                  class="w-full rounded-xl bg-black/80 border border-orange-500/45 px-4 py-3 text-white placeholder-orange-200/30 focus:outline-none focus:border-orange-400 transition" />
+                  class="w-full rounded-xl bg-black/80 border border-orange-500/45 px-4 py-3 text-white placeholder-orange-200/30 focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-500/30 transition" />
               </div>
               <div>
                 <label for="nomDescInput" class="block text-xs uppercase tracking-widest text-orange-300 font-semibold mb-1.5">Описание (по желанию)</label>
                 <textarea id="nomDescInput" rows="3" maxlength="160" placeholder="За что вручаем эту награду..."
-                  class="w-full rounded-xl bg-black/80 border border-orange-500/45 px-4 py-3 text-white placeholder-orange-200/30 focus:outline-none focus:border-orange-400 transition resize-none"></textarea>
+                  class="w-full rounded-xl bg-black/80 border border-orange-500/45 px-4 py-3 text-white placeholder-orange-200/30 focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-500/30 transition resize-none"></textarea>
               </div>
-              <button type="submit" class="w-full glow-btn py-3.5 rounded-xl font-display uppercase tracking-wider text-sm text-white cursor-pointer">
+              <button id="submitProposalBtn" type="submit" class="w-full glow-btn py-3.5 rounded-xl font-display uppercase tracking-wider text-sm text-white cursor-pointer">
                 Отправить номинацию
               </button>
             </form>
@@ -462,7 +495,7 @@
           <div class="flex items-center justify-between mb-5 gap-2">
             <h3 class="font-display text-lg text-white uppercase tracking-wider">Уже предложено</h3>
             <div class="flex items-center gap-2">
-              <button id="refreshProposalsBtn" class="px-2.5 py-1 rounded-full border border-orange-500/40 text-[11px] text-orange-200 hover:bg-orange-500/20 cursor-pointer">↻</button>
+              <button id="refreshProposalsBtn" type="button" class="px-2.5 py-1 rounded-full border border-orange-500/40 text-[11px] text-orange-200 hover:bg-orange-500/20 cursor-pointer">↻</button>
               <span class="font-slay text-xs text-orange-300 border border-orange-500/40 bg-orange-950/60 px-3 py-1 rounded-full">
                 <span id="proposedCount">0</span> / 5
               </span>
@@ -484,6 +517,7 @@
             <div class="w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center crown-glow">
               <svg viewBox="0 0 240 220" class="w-full h-full">
                 <polygon points="120,16 146,66 120,118 94,66" fill="url(#rubyCrystal)" stroke="#ffd280" stroke-width="1.2" />
+                <polygon points="120,16 120,118 94,66" fill="url(#amberFacet)" opacity="0.65" />
                 <polygon points="62,56 88,92 64,132 36,96" fill="url(#rubyCrystal)" stroke="#ffaa44" stroke-width="1" />
                 <polygon points="178,56 204,96 176,132 152,92" fill="url(#rubyCrystal)" stroke="#ffaa44" stroke-width="1" />
                 <polygon points="28,128 212,128 194,186 46,186" fill="url(#amberFacet)" stroke="#ffe699" stroke-width="1.4" />
@@ -514,13 +548,13 @@
       <div class="max-w-5xl mx-auto text-center">
         <h2 class="font-display text-3xl sm:text-4xl text-slay-orange uppercase tracking-[0.14em] mb-10">Больше номинаций</h2>
         <div class="flex items-center justify-center gap-4 sm:gap-10">
-          <button id="prevNomBtn" class="carousel-arrow w-11 h-11 flex items-center justify-center text-white font-bold cursor-pointer">‹</button>
+          <button id="prevNomBtn" type="button" class="carousel-arrow w-11 h-11 flex items-center justify-center text-white font-bold cursor-pointer">‹</button>
           <div class="obsidian-card rounded-3xl px-8 py-7 w-72 sm:w-96 text-center">
             <div id="carouselCounter" class="font-slay text-xs text-orange-400 tracking-[0.25em] mb-2">01 / 20</div>
             <div id="carouselTitle" class="font-display text-2xl sm:text-3xl text-white uppercase">Завоз года</div>
             <div class="text-xs text-orange-200/65 mt-2">Голосование откроется после Этапа 1</div>
           </div>
-          <button id="nextNomBtn" class="carousel-arrow carousel-arrow-right w-11 h-11 flex items-center justify-center text-white font-bold cursor-pointer">›</button>
+          <button id="nextNomBtn" type="button" class="carousel-arrow carousel-arrow-right w-11 h-11 flex items-center justify-center text-white font-bold cursor-pointer">›</button>
         </div>
       </div>
     </section>
@@ -542,7 +576,7 @@
   <footer class="relative z-20 border-t border-orange-500/25 bg-black/90 py-10 px-4 text-center">
     <div class="slay-wordmark text-4xl text-slay-orange mb-3">SLAY</div>
     <p class="text-xs text-white/55 mb-4">FSN SLAY 2026 • Закрытая премия для своих</p>
-    <button id="replayPreloaderBtn" class="px-4 py-2 rounded-xl border border-orange-500/45 text-xs uppercase tracking-widest text-orange-300 hover:bg-orange-500/15 cursor-pointer">
+    <button id="replayPreloaderBtn" type="button" class="px-4 py-2 rounded-xl border border-orange-500/45 text-xs uppercase tracking-widest text-orange-300 hover:bg-orange-500/15 cursor-pointer">
       Повторить загрузку
     </button>
   </footer>
@@ -577,12 +611,13 @@
     const FAQ_ITEMS = [
       { q: "Почему нельзя проголосовать прямо сейчас?", a: "Сначала идёт Этап 1 — сбор дополнительных номинаций от участников FSN. Голосование откроется после утверждения списка." },
       { q: "Сколько номинаций можно предложить?", a: "Ровно одну на человека. Лимит проверяется и на сайте, и на стороне базы Supabase." },
-      { q: "Почему не видно мою заявку на другом устройстве?", a: "Теперь заявки идут в общую базу Supabase. Нажми кнопку обновления ↻ или проверь, что открыта актуальная ссылка." }
+      { q: "Что делать, если написано «Локальный кэш»?", a: "Значит DNS/сеть не резолвит домен Supabase. Заявка сохраняется локально на устройстве, но для общей синхронизации проверь URL проекта или DNS." }
     ];
 
     let selectedUser = USERS[0].name;
     let currentUser = localStorage.getItem("fsn_slay_current_user_2026") || null;
     let proposals = [];
+    let cloudOnline = false;
     let carouselIndex = 0;
 
     function sbHeaders(extra = {}) {
@@ -599,7 +634,36 @@
       document.getElementById("toastText").textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 3600);
+    }
+
+    function readLocalCache() {
+      try {
+        return JSON.parse(localStorage.getItem(SUPABASE_CFG.cacheKey) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function writeLocalCache(rows) {
+      localStorage.setItem(SUPABASE_CFG.cacheKey, JSON.stringify(rows));
+    }
+
+    function parseRow(r) {
+      let title = r.title || "";
+      let desc = r.desc || "";
+      if (!desc && title.includes(" — ")) {
+        const parts = title.split(" — ");
+        title = parts[0];
+        desc = parts.slice(1).join(" — ");
+      }
+      return {
+        id: r.id,
+        user: r.user || r.user_name,
+        title,
+        desc,
+        createdAt: r.createdAt || r.created_at || new Date().toISOString()
+      };
     }
 
     async function fetchProposals() {
@@ -608,59 +672,74 @@
         const res = await fetch(`${SUPABASE_CFG.url}/rest/v1/${SUPABASE_CFG.table}?select=id,user_name,title,created_at&order=created_at.desc`, {
           headers: sbHeaders()
         });
-        if (!res.ok) throw new Error(res.status);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const rows = await res.json();
-        proposals = rows.map(r => {
-          let title = r.title || "";
-          let desc = "";
-          if (title.includes(" — ")) {
-            const parts = title.split(" — ");
-            title = parts[0];
-            desc = parts.slice(1).join(" — ");
-          }
-          return {
-            id: r.id,
-            user: r.user_name,
-            title,
-            desc,
-            createdAt: r.created_at
-          };
-        });
-        localStorage.setItem(SUPABASE_CFG.cacheKey, JSON.stringify(proposals));
+        proposals = rows.map(parseRow);
+        writeLocalCache(proposals);
+        cloudOnline = true;
         label.textContent = "Облако: онлайн";
       } catch {
-        proposals = JSON.parse(localStorage.getItem(SUPABASE_CFG.cacheKey) || "[]");
+        proposals = readLocalCache().map(parseRow);
+        cloudOnline = false;
         label.textContent = "Локальный кэш";
       }
       renderProposals();
     }
 
     async function createProposal(userName, title, desc) {
-      const combined = desc ? `${title} — ${desc}` : title;
-      const res = await fetch(`${SUPABASE_CFG.url}/rest/v1/${SUPABASE_CFG.table}`, {
-        method: "POST",
-        headers: sbHeaders({ "Prefer": "return=representation" }),
-        body: JSON.stringify([{ user_name: userName, title: combined }])
-      });
-      if (res.status === 409) {
+      if (proposals.some(p => p.user === userName)) {
         return { ok: false, message: "Лимит 1/1 исчерпан: ты уже предложил номинацию." };
       }
-      if (!res.ok) {
-        return { ok: false, message: `Ошибка сохранения (${res.status})` };
+
+      const combined = desc ? `${title} — ${desc}` : title;
+      try {
+        const res = await fetch(`${SUPABASE_CFG.url}/rest/v1/${SUPABASE_CFG.table}`, {
+          method: "POST",
+          headers: sbHeaders({ "Prefer": "return=representation" }),
+          body: JSON.stringify([{ user_name: userName, title: combined }])
+        });
+
+        if (res.status === 409) {
+          await fetchProposals();
+          return { ok: false, message: "Лимит 1/1 исчерпан: база уже хранит твою заявку." };
+        }
+        if (!res.ok) {
+          const text = await res.text();
+          return { ok: false, message: `Supabase ${res.status}: ${text.slice(0, 120)}` };
+        }
+
+        await fetchProposals();
+        return { ok: true, mode: "cloud" };
+      } catch {
+        const localRow = {
+          id: `local_${Date.now()}`,
+          user: userName,
+          title,
+          desc,
+          createdAt: new Date().toISOString()
+        };
+        proposals = [localRow, ...proposals];
+        writeLocalCache(proposals);
+        cloudOnline = false;
+        document.getElementById("syncStatusLabel").textContent = "Локальный кэш";
+        renderProposals();
+        return { ok: true, mode: "local" };
       }
-      await fetchProposals();
-      return { ok: true };
     }
 
     async function deleteProposal(id) {
-      const res = await fetch(`${SUPABASE_CFG.url}/rest/v1/${SUPABASE_CFG.table}?id=eq.${encodeURIComponent(id)}`, {
-        method: "DELETE",
-        headers: sbHeaders({ "Prefer": "return=minimal" })
-      });
-      if (res.ok) {
+      if (cloudOnline && !String(id).startsWith("local_")) {
+        await fetch(`${SUPABASE_CFG.url}/rest/v1/${SUPABASE_CFG.table}?id=eq.${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          headers: sbHeaders({ "Prefer": "return=minimal" })
+        });
         await fetchProposals();
-        showToast("Заявка удалена");
+      } else {
+        proposals = proposals.filter(p => String(p.id) !== String(id));
+        writeLocalCache(proposals);
+        renderProposals();
       }
+      showToast("Заявка удалена");
     }
 
     function renderUserGrid() {
@@ -747,7 +826,7 @@
                 <div class="text-sm text-white font-semibold">${p.title}</div>
                 ${p.desc ? `<div class="text-xs text-white/60">${p.desc}</div>` : ""}
               </div>
-              <button data-id="${p.id}" class="del-prop-btn px-3 py-1.5 rounded-xl border border-red-500/60 text-red-400 text-xs hover:bg-red-950/60 cursor-pointer">Удалить</button>
+              <button type="button" data-id="${p.id}" class="del-prop-btn px-3 py-1.5 rounded-xl border border-red-500/60 text-red-400 text-xs hover:bg-red-950/60 cursor-pointer">Удалить</button>
             </div>`).join("")
         : `<div class="text-sm text-white/45">Список пуст</div>`;
 
@@ -840,22 +919,22 @@
         document.getElementById("loginModal").classList.remove("hidden");
         return;
       }
-      if (proposals.some(p => p.user === currentUser)) {
-        showToast("Лимит 1/1 уже исчерпан");
-        renderProposals();
-        return;
-      }
+      const btn = document.getElementById("submitProposalBtn");
       const title = document.getElementById("nomTitleInput").value.trim();
       const desc = document.getElementById("nomDescInput").value.trim();
       if (!title) return;
+
+      btn.disabled = true;
       const res = await createProposal(currentUser, title, desc);
+      btn.disabled = false;
+
       if (!res.ok) {
         showToast(res.message);
         return;
       }
       document.getElementById("nomTitleInput").value = "";
       document.getElementById("nomDescInput").value = "";
-      showToast("Номинация сохранена в облаке!");
+      showToast(res.mode === "cloud" ? "Номинация сохранена в облаке!" : "Сохранено локально (Supabase недоступен по DNS)");
     });
 
     document.getElementById("refreshProposalsBtn").addEventListener("click", fetchProposals);
@@ -872,15 +951,21 @@
       document.getElementById("adminModal").classList.add("hidden");
     });
     document.getElementById("resetProposalsBtn").addEventListener("click", async () => {
-      for (const p of proposals) {
-        if (p.id !== undefined) {
-          await fetch(`${SUPABASE_CFG.url}/rest/v1/${SUPABASE_CFG.table}?id=eq.${encodeURIComponent(p.id)}`, {
-            method: "DELETE",
-            headers: sbHeaders({ "Prefer": "return=minimal" })
-          });
+      if (cloudOnline) {
+        for (const p of proposals) {
+          if (p.id && !String(p.id).startsWith("local_")) {
+            await fetch(`${SUPABASE_CFG.url}/rest/v1/${SUPABASE_CFG.table}?id=eq.${encodeURIComponent(p.id)}`, {
+              method: "DELETE",
+              headers: sbHeaders({ "Prefer": "return=minimal" })
+            });
+          }
         }
+        await fetchProposals();
+      } else {
+        proposals = [];
+        writeLocalCache(proposals);
+        renderProposals();
       }
-      await fetchProposals();
       showToast("Все заявки очищены");
     });
 
