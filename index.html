@@ -50,6 +50,52 @@
     .shake{animation:shake .38s ease-in-out}
     .crown-glow{filter:drop-shadow(0 0 28px rgba(255,68,0,.55)) drop-shadow(0 12px 30px rgba(0,0,0,.9));transition:transform .35s ease,filter .35s ease}
     .crown-card:hover .crown-glow{transform:translateY(-8px) scale(1.04);filter:drop-shadow(0 0 42px rgba(255,110,0,.85)) drop-shadow(0 16px 36px rgba(0,0,0,.95))}
+
+    /* FSN PERSONAS */
+    .pz-btn{cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform .15s;display:inline-block}
+    .pz-btn:active{transform:scale(.88)}
+    .pz-cap{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,190,120,.75);margin-top:2px;font-weight:700}
+    .pz-bubble{position:absolute;width:max-content;max-width:210px;white-space:normal;background:#120704;border:1px solid #ff7a1a;border-radius:14px;padding:8px 12px;font-size:12px;line-height:1.35;color:#ffe9d0;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:6;box-shadow:0 0 22px rgba(255,90,0,.4);text-align:center;font-weight:600}
+    .pz-bubble.show{opacity:1;transform:none}
+    .pz-fl,.pz-fr,.pz-bl,.pz-br,.pz-ic{text-align:center}
+    .pz-fl{position:fixed;left:10px;top:76px;z-index:38}
+    .pz-fr{position:fixed;right:10px;top:76px;z-index:38}
+    .pz-bl{position:absolute;left:14px;bottom:14px;z-index:15}
+    .pz-br{position:absolute;right:14px;bottom:14px;z-index:15}
+    .pz-ic{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 auto 18px}
+    .pz-fl .pz-bubble{top:100%;left:0;margin-top:6px}
+    .pz-fr .pz-bubble{top:100%;right:0;margin-top:6px}
+    .pz-bl .pz-bubble{bottom:100%;left:0;margin-bottom:6px}
+    .pz-br .pz-bubble{bottom:100%;right:0;margin-bottom:6px}
+    .pz-ic .pz-bubble{bottom:100%;left:50%;transform:translate(-50%,4px);margin-bottom:6px}
+    .pz-ic .pz-bubble.show{transform:translate(-50%,0)}
+    .pz-modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+    .pz-bigbtn{padding:11px 22px;border-radius:14px;border:1px solid #ff8a2a;background:rgba(40,14,4,.9);color:#ffd9b0;font-weight:700;cursor:pointer;font-size:13px;box-shadow:0 0 18px rgba(255,85,0,.35);transition:transform .15s}
+    .pz-bigbtn:hover{transform:translateY(-2px)}
+    .pz-bigbtn:active{transform:scale(.95)}
+    @keyframes pzCry{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-8deg)}75%{transform:translateY(-3px) rotate(8deg)}}
+    .pz-cry{display:inline-block;animation:pzCry .25s linear 3}
+    @keyframes pzRoll{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+    .pz-roll{animation:pzRoll .6s ease}
+    @keyframes pzBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+    .pz-bounce{animation:pzBounce .8s ease-in-out infinite;display:inline-block;font-size:26px}
+    @keyframes pzFall{to{transform:translateY(115vh) rotate(360deg)}}
+    .pz-fall{position:fixed;top:-50px;z-index:36;pointer-events:none;animation:pzFall linear forwards}
+    .pz-tri{position:fixed;top:0;left:0;right:0;height:4px;z-index:80;pointer-events:none;background:linear-gradient(90deg,#009246 33.3%,#fff 33.3% 66.6%,#ce2b37 66.6%)}
+    .pz-ua{position:fixed;top:0;left:0;right:0;height:4px;z-index:80;pointer-events:none;background:linear-gradient(180deg,#0057b7 50%,#ffd700 50%)}
+    .pz-btc{background:rgba(10,5,3,.92);border:1px solid rgba(255,140,40,.6);border-radius:12px;padding:6px 10px;min-width:150px;box-shadow:0 0 18px rgba(255,120,0,.3);font-family:Orbitron,sans-serif}
+    .pz-btc-h{font-size:9px;letter-spacing:.16em;color:#ffb066}
+    .pz-btc-p{font-size:15px;font-weight:800;margin-top:1px}
+    .pz-btc-c{font-size:10px;font-weight:700}
+    .pz-btc svg{width:100%;height:24px;margin-top:3px}
+    .pz-row{display:flex;justify-content:center;gap:18px;margin:-10px 0 18px}
+    .pz-side{display:none}
+    @media(min-width:1180px){
+      .pz-row{display:none}
+      .pz-side{display:block;position:absolute;width:120px;top:42%}
+      .pz-side.l{left:-118px}
+      .pz-side.r{right:-118px}
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#050303] text-white relative">
@@ -308,7 +354,7 @@
             <h3 class="font-display text-2xl sm:text-3xl text-slay-orange uppercase tracking-[0.16em] mt-2">Королева года</h3>
             <p class="font-slay text-[11px] uppercase tracking-[0.28em] text-orange-300/60 mt-1">SLAY QUEEN</p>
           </div>
-       </div>
+        </div>
       </div>
     </section>
 
@@ -351,53 +397,6 @@
   </footer>
 
   <!-- FSN PERSONAS -->
-  <style>
-  .pz-btn{cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform .15s;display:inline-block}
-  .pz-btn:active{transform:scale(.88)}
-  .pz-cap{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,190,120,.75);margin-top:2px;font-weight:700}
-  .pz-bubble{position:absolute;width:max-content;max-width:210px;white-space:normal;background:#120704;border:1px solid #ff7a1a;border-radius:14px;padding:8px 12px;font-size:12px;line-height:1.35;color:#ffe9d0;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:6;box-shadow:0 0 22px rgba(255,90,0,.4);text-align:center;font-weight:600}
-  .pz-bubble.show{opacity:1;transform:none}
-  .pz-fl,.pz-fr,.pz-bl,.pz-br,.pz-ic{text-align:center}
-  .pz-fl{position:fixed;left:10px;top:76px;z-index:38}
-  .pz-fr{position:fixed;right:10px;top:76px;z-index:38}
-  .pz-bl{position:absolute;left:14px;bottom:14px;z-index:15}
-  .pz-br{position:absolute;right:14px;bottom:14px;z-index:15}
-  .pz-ic{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 auto 18px}
-  .pz-fl .pz-bubble{top:100%;left:0;margin-top:6px}
-  .pz-fr .pz-bubble{top:100%;right:0;margin-top:6px}
-  .pz-bl .pz-bubble{bottom:100%;left:0;margin-bottom:6px}
-  .pz-br .pz-bubble{bottom:100%;right:0;margin-bottom:6px}
-  .pz-ic .pz-bubble{bottom:100%;left:50%;transform:translate(-50%,4px);margin-bottom:6px}
-  .pz-ic .pz-bubble.show{transform:translate(-50%,0)}
-  .pz-modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:16px}
-  .pz-bigbtn{padding:11px 22px;border-radius:14px;border:1px solid #ff8a2a;background:rgba(40,14,4,.9);color:#ffd9b0;font-weight:700;cursor:pointer;font-size:13px;box-shadow:0 0 18px rgba(255,85,0,.35);transition:transform .15s}
-  .pz-bigbtn:hover{transform:translateY(-2px)}
-  .pz-bigbtn:active{transform:scale(.95)}
-  @keyframes pzCry{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-8deg)}75%{transform:translateY(-3px) rotate(8deg)}}
-  .pz-cry{display:inline-block;animation:pzCry .25s linear 3}
-  @keyframes pzRoll{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
-  .pz-roll{animation:pzRoll .6s ease}
-  @keyframes pzBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
-  .pz-bounce{animation:pzBounce .8s ease-in-out infinite;display:inline-block;font-size:26px}
-  @keyframes pzFall{to{transform:translateY(115vh) rotate(360deg)}}
-  .pz-fall{position:fixed;top:-50px;z-index:36;pointer-events:none;animation:pzFall linear forwards}
-  .pz-tri{position:fixed;top:0;left:0;right:0;height:4px;z-index:80;pointer-events:none;background:linear-gradient(90deg,#009246 33.3%,#fff 33.3% 66.6%,#ce2b37 66.6%)}
-  .pz-ua{position:fixed;top:0;left:0;right:0;height:4px;z-index:80;pointer-events:none;background:linear-gradient(180deg,#0057b7 50%,#ffd700 50%)}
-  .pz-btc{background:rgba(10,5,3,.92);border:1px solid rgba(255,140,40,.6);border-radius:12px;padding:6px 10px;min-width:150px;box-shadow:0 0 18px rgba(255,120,0,.3);font-family:Orbitron,sans-serif}
-  .pz-btc-h{font-size:9px;letter-spacing:.16em;color:#ffb066}
-  .pz-btc-p{font-size:15px;font-weight:800;margin-top:1px}
-  .pz-btc-c{font-size:10px;font-weight:700}
-  .pz-btc svg{width:100%;height:24px;margin-top:3px}
-  .pz-row{display:flex;justify-content:center;gap:18px;margin:-10px 0 18px}
-  .pz-side{display:none}
-  @media(min-width:1180px){
-    .pz-row{display:none}
-    .pz-side{display:block;position:absolute;width:120px;top:42%}
-    .pz-side.l{left:-118px}
-    .pz-side.r{right:-118px}
-  }
-  </style>
-
   <script>
   (function(){
     const $q=(s,r=document)=>r.querySelector(s);
@@ -585,7 +584,6 @@
     function danya(){
       const ring=`<circle cx="60" cy="60" r="49" fill="none" stroke="url(#goldBase)" stroke-width="6"/>`;
       const emblem=(Math.random()<.5?'<circle cx="60" cy="60" r="44" fill="#c4122c"/>':'<circle cx="60" cy="60" r="44" fill="#ff9d00"/>')+ring;
-      window._ICONS.queen=emblem;
       const q=document.querySelectorAll('.crown-card')[1];
       if(q) q.querySelector('.crown-glow').innerHTML=`<svg viewBox="0 0 120 120" class="w-full h-full">${emblem}</svg>`;
       if(typeof window.renderGrid==='function') window.renderGrid();
@@ -635,8 +633,6 @@
       "😈","🎈","💥","📢","🤝","😱",
       "📶","📜","🛋️","🤬"
     ];
-
-    window._ICONS = { bolt: `<polygon points="58,12 22,66 56,66 50,108 98,52 62,52"/>` };
 
     let selectedUser = USERS[0].name;
     let currentUser = localStorage.getItem("fsn_slay_current_user_2026") || null;
@@ -767,7 +763,7 @@
             <div class="text-[10px] font-slay text-orange-400/80">#${String(i + 1).padStart(2, "0")}</div>
             <div class="font-bold text-sm text-white mt-0.5">${name}</div>
           </div>
-          <div class="w-8 h-8 flex items-center justify-center text-xl select-none">${NOM_ICONS[i] || "⚡"}</div>
+          <div class="w-9 h-9 rounded-xl bg-orange-500/10 border border-orange-500/25 flex items-center justify-center text-xl select-none">${NOM_ICONS[i] || "⚡"}</div>
         </div>
       `).join("");
     }
