@@ -350,7 +350,7 @@
     </div>
   </footer>
 
-  <!-- FSN PERSONAS -->
+  <!-- FSN PERSONAS (без лимона и оверлея) -->
   <style>
   .pz-btn{cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform .15s;display:inline-block}
   .pz-btn:active{transform:scale(.88)}
@@ -588,17 +588,8 @@
       window._ICONS.queen=emblem;
       const q=document.querySelectorAll('.crown-card')[1];
       if(q) q.querySelector('.crown-glow').innerHTML=`<svg viewBox="0 0 120 120" class="w-full h-full">${emblem}</svg>`;
-      window._ICONS.bolt=`<g class="pz-lemon" style="cursor:pointer"><ellipse cx="60" cy="60" rx="44" ry="28" fill="#ffe83a" stroke="#c9a400" stroke-width="3"/></g>`;
-      window.renderGrid(); window.updateCarousel();
-      const ov=make('','');
-      ov.style.cssText='position:fixed;inset:0;z-index:55;pointer-events:none;background:#ffe600;opacity:0;transition:opacity .3s';
-      let lc=0;
-      document.addEventListener('click',e=>{
-        if(!(e.target.closest&&e.target.closest('.pz-lemon'))) return;
-        e.stopPropagation(); lc++;
-        ov.style.opacity=Math.min(lc*0.03,0.6);
-        if(lc===20) showToast('Ты серьёзно решил это проверить?');
-      },true);
+      if(typeof window.renderGrid==='function') window.renderGrid();
+      if(typeof window.updateCarousel==='function') window.updateCarousel();
     }
 
     window.applyPersona=function(u){
@@ -606,8 +597,12 @@
       if(btcTimer){clearInterval(btcTimer);btcTimer=null;}
       document.documentElement.lang='ru';
       document.querySelectorAll('.pz-el').forEach(e=>e.remove());
+      if(window.__BASE_BOLT && window._ICONS){
+        window._ICONS.bolt=window.__BASE_BOLT;
+      }
       const f={dimon,mike,egor,kirill,danya}[u && u.id];
       if(f) f();
+      if(typeof window.renderGrid==='function') window.renderGrid();
     };
   })();
   </script>
@@ -637,9 +632,9 @@
     ];
     const CAROUSEL_NOMINATIONS = MAIN_NOMINATIONS.slice(2);
 
-    window._ICONS = {
-      bolt: `<svg viewBox="0 0 24 24" class="w-5 h-5 text-orange-400" fill="currentColor"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10"/></svg>`
-    };
+    const BASE_BOLT = `<polygon points="58,12 22,66 56,66 50,108 98,52 62,52"/>`;
+    window.__BASE_BOLT = BASE_BOLT;
+    window._ICONS = { bolt: BASE_BOLT };
 
     let selectedUser = USERS[0].name;
     let currentUser = localStorage.getItem("fsn_slay_current_user_2026") || null;
@@ -764,8 +759,10 @@
     }
 
     function renderGrid() {
-      document.getElementById("allNominationsGrid").innerHTML = MAIN_NOMINATIONS.map((name, i) => `<div class="nom-grid-card rounded-2xl p-4 flex items-center justify-between"><div><div class="text-[10px] font-slay text-orange-400/80">#${String(i + 1).padStart(2, "0")}</div><div class="font-bold text-sm text-white mt-0.5">${name}</div></div><div class="w-7 h-7 flex items-center justify-center"><svg viewBox="0 0 120 120" class="w-6 h-6">${window._ICONS.bolt}</svg></div></div>`).join("");
+      document.getElementById("allNominationsGrid").innerHTML = MAIN_NOMINATIONS.map((name, i) => `<div class="nom-grid-card rounded-2xl p-4 flex items-center justify-between"><div><div class="text-[10px] font-slay text-orange-400/80">#${String(i + 1).padStart(2, "0")}</div><div class="font-bold text-sm text-white mt-0.5">${name}</div></div><div class="w-7 h-7 flex items-center justify-center"><svg viewBox="0 0 120 120" class="w-6 h-6 text-orange-400" fill="currentColor">${window._ICONS.bolt}</svg></div></div>`).join("");
     }
+    window.renderGrid = renderGrid;
+    window.updateCarousel = updateCarousel;
 
     function renderFAQ() {
       const items = [
