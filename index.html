@@ -715,7 +715,7 @@
       let rot=0, busy=false;
       w.querySelector('.pz-rbtn').onclick=()=>{
         if(busy) return; busy=true; res.textContent=''; res.style.color='';
-        const win=Math.random()<1/67;
+        const win=Math.random()<1/267;
         const k=win?0:1+Math.floor(Math.random()*(N-1));
         rot=(Math.floor(rot/360)+6)*360-(k*step+step/2);
         g.style.transform=`rotate(${rot}deg)`;
