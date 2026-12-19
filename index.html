@@ -50,6 +50,57 @@
     .shake{animation:shake .38s ease-in-out}
     .crown-glow{filter:drop-shadow(0 0 28px rgba(255,68,0,.55)) drop-shadow(0 12px 30px rgba(0,0,0,.9));transition:transform .35s ease,filter .35s ease}
     .crown-card:hover .crown-glow{transform:translateY(-8px) scale(1.04);filter:drop-shadow(0 0 42px rgba(255,110,0,.85)) drop-shadow(0 16px 36px rgba(0,0,0,.95))}
+    /* FSN PERSONAS */
+    .pz-btn{cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform .15s;display:inline-block}
+    .pz-btn:active{transform:scale(.88)}
+    .pz-cap{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,190,120,.75);margin-top:2px;font-weight:700}
+    .pz-bubble{position:absolute;width:max-content;max-width:210px;white-space:normal;background:#120704;border:1px solid #ff7a1a;border-radius:14px;padding:8px 12px;font-size:12px;line-height:1.35;color:#ffe9d0;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:6;box-shadow:0 0 22px rgba(255,90,0,.4);text-align:center;font-weight:600}
+    .pz-bubble.show{opacity:1;transform:none}
+    .pz-fl,.pz-fr,.pz-bl,.pz-br,.pz-ic{text-align:center}
+    .pz-fl{position:fixed;left:10px;top:76px;z-index:38}
+    .pz-fr{position:fixed;right:10px;top:76px;z-index:38}
+    .pz-bl{position:absolute;left:14px;bottom:14px;z-index:15}
+    .pz-br{position:absolute;right:14px;bottom:14px;z-index:15}
+    .pz-ic{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 auto 18px}
+    .pz-fl .pz-bubble{top:100%;left:0;margin-top:6px}
+    .pz-fr .pz-bubble{top:100%;right:0;margin-top:6px}
+    .pz-bl .pz-bubble{bottom:100%;left:0;margin-bottom:6px}
+    .pz-br .pz-bubble{bottom:100%;right:0;margin-bottom:6px}
+    .pz-ic .pz-bubble{bottom:100%;left:50%;transform:translate(-50%,4px);margin-bottom:6px}
+    .pz-ic .pz-bubble.show{transform:translate(-50%,0)}
+    .pz-modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+    .pz-bigbtn{padding:11px 22px;border-radius:14px;border:1px solid #ff8a2a;background:rgba(40,14,4,.9);color:#ffd9b0;font-weight:700;cursor:pointer;font-size:13px;box-shadow:0 0 18px rgba(255,85,0,.35);transition:transform .15s}
+    .pz-bigbtn:hover{transform:translateY(-2px)}
+    .pz-bigbtn:active{transform:scale(.95)}
+    @keyframes pzCry{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-8deg)}75%{transform:translateY(-3px) rotate(8deg)}}
+    .pz-cry{display:inline-block;animation:pzCry .25s linear 3}
+    @keyframes pzRoll{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+    .pz-roll{animation:pzRoll .6s ease}
+    @keyframes pzBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+    .pz-bounce{animation:pzBounce .8s ease-in-out infinite;display:inline-block;font-size:26px}
+    @keyframes pzFall{to{transform:translateY(115vh) rotate(360deg)}}
+    .pz-fall{position:fixed;top:-50px;z-index:36;pointer-events:none;animation:pzFall linear forwards}
+    .pz-tri{position:fixed;top:0;left:0;right:0;height:4px;z-index:80;pointer-events:none;background:linear-gradient(90deg,#009246 33.3%,#fff 33.3% 66.6%,#ce2b37 66.6%)}
+    .pz-ua{position:fixed;top:0;left:0;right:0;height:4px;z-index:80;pointer-events:none;background:linear-gradient(180deg,#0057b7 50%,#ffd700 50%)}
+    .pz-btc{background:rgba(10,5,3,.92);border:1px solid rgba(255,140,40,.6);border-radius:12px;padding:6px 10px;min-width:150px;box-shadow:0 0 18px rgba(255,120,0,.3);font-family:Orbitron,sans-serif}
+    .pz-btc-h{font-size:9px;letter-spacing:.16em;color:#ffb066}
+    .pz-btc-p{font-size:15px;font-weight:800;margin-top:1px}
+    .pz-btc-c{font-size:10px;font-weight:700}
+    .pz-btc svg{width:100%;height:24px;margin-top:3px}
+    .pz-row{display:flex;justify-content:center;gap:18px;margin:-10px 0 18px}
+    .pz-side{display:none}
+    @media(min-width:1180px){
+      .pz-row{display:none}
+      .pz-side{display:block;position:absolute;width:120px;top:42%}
+      .pz-side.l{left:-118px}
+      .pz-side.r{right:-118px}
+    }
+
+    /* PERSONA TOGGLE */
+    .pz-toggle{border:1px solid rgba(255,140,40,.6);background:rgba(40,14,4,.75);color:#ffd9b0;border-radius:10px;transition:opacity .2s,filter .2s,box-shadow .2s;cursor:pointer}
+    .pz-toggle[data-on="1"]{box-shadow:0 0 14px rgba(255,100,0,.45)}
+    .pz-toggle[data-on="0"]{opacity:.55;filter:grayscale(.85);box-shadow:none}
+    .pz-toggle .pz-state{font-weight:800}
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#050303] text-white relative">
@@ -188,12 +239,13 @@
         <a href="#propose" class="hover:text-orange-400 transition">Этап 1</a>
         <a href="#faq" class="hover:text-orange-400 transition">Вопрос-ответ</a>
       </nav>
-      <div class="w-9 md:hidden"></div>
+      <button type="button" class="pz-toggle md:hidden w-10 h-10 flex flex-col items-center justify-center leading-none" data-on="1" aria-label="Персонализация" title="Персонализация"><span class="text-base">🎭</span><span class="pz-state text-[8px] tracking-wider mt-0.5">ВКЛ</span></button>
       <a href="#top" class="brand-capsule px-4 sm:px-5 py-1 rounded-full flex items-center gap-2">
         <span class="font-slay italic font-black text-white text-sm sm:text-base tracking-wider">FSN</span>
         <span class="w-3.5 h-3.5 rounded-full bg-[#ff5500] shadow-[0_0_10px_#ff5500]"></span>
       </a>
       <div class="hidden md:flex items-center gap-3">
+        <button type="button" class="pz-toggle px-2.5 py-1 text-[10px] uppercase tracking-widest font-bold" data-on="1" aria-label="Персонализация">🎭 Персонализация: <span class="pz-state">ВКЛ</span></button>
         <button id="openAdminBtn" class="hidden px-2.5 py-1 rounded border border-amber-400/70 bg-amber-500/15 text-amber-300 text-[10px] font-bold uppercase tracking-widest hover:bg-amber-500/25 cursor-pointer">АДМИН</button>
         <div id="headerUserInfo" class="hidden items-center gap-1.5 text-[11px] uppercase tracking-wider text-orange-200 font-semibold">
           <span id="headerUserIcon">🔥</span><span id="headerUserName">Гость</span>
@@ -415,6 +467,216 @@
     </div>
   </footer>
 
+  <!-- FSN PERSONAS -->
+  <script>
+  (function(){
+    const $q=(s,r=document)=>r.querySelector(s);
+    const pick=a=>a[Math.floor(Math.random()*a.length)];
+    let btcTimer=null;
+    let undo=[];
+    let crownSave=null;
+
+    function i18n(root,dict,rules){
+      const norm=s=>s.replace(/\s+/g,' ').trim();
+      const map=new Map();
+      for(const k in dict) map.set(norm(k).toLowerCase(),dict[k]);
+      const tr=s=>{
+        const n=norm(s); if(!n) return null;
+        const m=map.get(n.toLowerCase()); if(m!==undefined) return m;
+        for(const [re,rep] of (rules||[])){ if(re.test(n)) return n.replace(re,rep); }
+        return null;
+      };
+      const doText=t=>{
+        const v=t.nodeValue, r=tr(v);
+        if(r!==null && r!==norm(v)){ undo.push(()=>{t.nodeValue=v;}); t.nodeValue=v.match(/^\s*/)[0]+r+v.match(/\s*$/)[0]; }
+      };
+      const attrs=['placeholder','title','aria-label'];
+      const doEl=el=>attrs.forEach(a=>{
+        if(el.hasAttribute&&el.hasAttribute(a)){ const o=el.getAttribute(a), r=tr(o); if(r!==null){ undo.push(()=>el.setAttribute(a,o)); el.setAttribute(a,r); } }
+      });
+      const walk=n=>{
+        if(n.nodeType===3){doText(n);return;}
+        if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE') return;
+        doEl(n); n.childNodes.forEach(walk);
+      };
+      walk(root);
+      const obs=new MutationObserver(ms=>ms.forEach(m=>{
+        if(m.type==='characterData') doText(m.target); else m.addedNodes.forEach(walk);
+      }));
+      obs.observe(root,{childList:true,subtree:true,characterData:true});
+      window.__pzObs=obs;
+    }
+
+    function make(html,cls,parent){
+      const d=document.createElement('div');
+      d.className='pz-el '+cls; d.innerHTML=html;
+      (parent||document.body).appendChild(d); return d;
+    }
+    function say(host,text,ms){
+      let b=host.querySelector('.pz-bubble');
+      if(!b){b=document.createElement('div');b.className='pz-bubble';host.appendChild(b);}
+      b.textContent=text; b.classList.add('show');
+      clearTimeout(b._t); b._t=setTimeout(()=>b.classList.remove('show'),ms||2600);
+    }
+    function modal(icon,title,text,btn){
+      const o=document.createElement('div'); o.className='pz-el pz-modal';
+      o.innerHTML=`<div class="obsidian-card" style="max-width:420px;width:100%;border-radius:24px;padding:28px;text-align:center"><div style="font-size:54px">${icon}</div><h3 class="font-display" style="font-size:22px;margin:8px 0;color:#ffb066">${title}</h3><p style="font-size:14px;color:#ffe9d0;opacity:.85">${text}</p><button class="glow-btn" style="margin-top:18px;padding:10px 22px;border-radius:12px;color:#fff;font-weight:700;cursor:pointer">${btn}</button></div>`;
+      o.querySelector('button').onclick=()=>o.remove();
+      o.onclick=e=>{if(e.target===o)o.remove();};
+      document.body.appendChild(o);
+    }
+    function rain(list,n){
+      for(let i=0;i<n;i++){
+        const s=document.createElement('div'); s.className='pz-el pz-fall'; s.textContent=pick(list);
+        s.style.left=Math.random()*100+'vw'; s.style.fontSize=(20+Math.random()*22)+'px';
+        s.style.animationDuration=(3+Math.random()*3)+'s'; s.style.animationDelay=(Math.random()*1.5)+'s';
+        document.body.appendChild(s); setTimeout(()=>s.remove(),8500);
+      }
+    }
+
+    const UK={
+      "Предложить":"Запропонувати","Номинации":"Номінації","Этап 1":"Етап 1","Вопрос-ответ":"Питання-відповіді",
+      "Сменить аккаунт":"Змінити акаунт","Главная премия года":"Головна премія року","Этап 1 из 2":"Етап 1 з 2",
+      "Подключение к облаку...":"Підключення до хмари...","Облако: онлайн":"Хмара: онлайн","Локальный кэш":"Локальний кеш",
+      "Предложить номинацию":"Запропонувати номінацію","Отправить номинацию":"Надіслати номінацію",
+      "Уже предложено":"Вже запропоновано","Шеф года":"Шеф року","Королева года":"Королева року",
+      "Больше номинаций":"Більше номінацій","Голосование скоро откроется":"Голосування скоро відкриється",
+      "Повторить загрузку":"Повторити завантаження","FSN SLAY 2026 • Цифровая природа":"FSN SLAY 2026 • Цифрова природа"
+    };
+    const DE={
+      "Предложить":"Vorschlagen","Номинации":"Nominierungen","Этап 1":"Phase 1","Вопрос-ответ":"Fragen & Antworten",
+      "Сменить аккаунт":"Konto wechseln","Главная премия года":"Der Hauptpreis des Jahres","Этап 1 из 2":"Phase 1 von 2",
+      "Подключение к облаку...":"Verbindung zur Cloud...","Облако: онлайн":"Cloud: online","Локальный кэш":"Lokaler Cache",
+      "Предложить номинацию":"Nominierung vorschlagen","Отправить номинацию":"Nominierung absenden",
+      "Уже предложено":"Bereits vorgeschlagen","Больше номинаций":"Mehr Nominierungen",
+      "Голосование скоро откроется":"Abstimmung startet bald","Повторить загрузку":"Ladevorgang wiederholen"
+    };
+    const IT_HE_FOOTER={
+      "Номинации":"Candidature · מועמדויות","Этап 1":"Fase 1 · שלב 1","Вопрос-ответ":"Domande e risposte · שאלות ותשובות",
+      "Повторить загрузку":"Ricarica · טען מחדש","FSN SLAY 2026 • Цифровая природа":"FSN SLAY 2026 • Natura digitale • טבע דיגיטלי"
+    };
+
+    function dimon(){
+      i18n(document.body,UK,[]);
+      document.documentElement.lang='uk';
+      make('','pz-ua');
+      const foot=$q('footer');
+
+      const kids=make(`<div class="pz-btn" style="font-size:36px;line-height:1"><span class="pz-k">👦</span><span class="pz-k">👧</span></div><div class="pz-cap">Діти</div>`,'pz-bl',foot);
+      let kc=0;
+      kids.querySelector('.pz-btn').onclick=()=>{
+        kc++;
+        const ks=kids.querySelectorAll('.pz-k');
+        ks.forEach(k=>{k.textContent='😭';k.classList.add('pz-cry');});
+        setTimeout(()=>{ks[0].textContent='👦';ks[1].textContent='👧';ks.forEach(k=>k.classList.remove('pz-cry'));},900);
+        say(kids,pick(['Уааа! 😭','Мамо!!! 😭','Ііііі… 😭']),1400);
+        if(kc>=10){kc=0;modal('🚔','Не чіпай дітей!','Пожалуйста, не трогай детей. Я понимаю, это сложно, но они могут подать в полицию, так что лучше не надо.','Добре, пробач');}
+      };
+
+      const rc=make(`<div class="pz-btn" style="font-size:34px;line-height:1">🚐🚐<span style="font-size:22px">🚐</span></div><div class="pz-cap">Сім'я циган</div>`,'pz-br',foot);
+      let money=0;
+      rc.querySelector('.pz-btn').onclick=()=>{
+        money = money === 0 ? -10 : money * 2;
+        if(money <= -100){
+          money = 0;
+          say(rc,'-100 $',1600);
+          modal('💸','У вас закончились деньги','Вас обокрали, больше не сможете себе покупать дилдаки.','Ех...');
+        } else {
+          say(rc,`${money} $`,1400);
+        }
+      };
+    }
+
+    function mike(){
+      i18n(document.body,DE,[]);
+      document.documentElement.lang='de';
+      make(`<div class="pz-btc"><div class="pz-btc-h">₿ BTC / USD</div><div class="pz-btc-p"></div><div class="pz-btc-c"></div><svg viewBox="0 0 100 28" preserveAspectRatio="none"></svg></div>`,'pz-fr');
+      const bp=$q('.pz-btc-p'),bc=$q('.pz-btc-c'),bs=$q('.pz-btc svg');
+      let p=60000+Math.random()*40000,prev=p,start=p,h=[p];
+      const fmt=v=>v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' $';
+      const draw=()=>{
+        const up=p>=prev,col=up?'#35e07a':'#ff4d4d',ch=(p/start-1)*100;
+        bp.textContent=fmt(p); bp.style.color=col;
+        bc.textContent=(up?'▲ ':'▼ ')+(ch>=0?'+':'')+ch.toFixed(2).replace('.',',')+' %'; bc.style.color=col;
+        const mn=Math.min(...h),mx=Math.max(...h),rg=(mx-mn)||1;
+        bs.innerHTML=`<polyline points="${h.map((v,i)=>`${(i/(Math.max(h.length-1,1))*100).toFixed(1)},${(26-((v-mn)/rg)*24).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="1.6"/>`;
+      };
+      draw();
+      btcTimer=setInterval(()=>{prev=p;p=Math.max(500,p*(1+(Math.random()-.48)*0.02));h.push(p);if(h.length>40)h.shift();draw();},600);
+
+      const r=make(`<div class="pz-btn" style="font-size:46px;line-height:1">🐓</div>`,'pz-fl');
+      r.querySelector('.pz-btn').onclick=()=>say(r,pick(['Bombe auf B!','Ich liebe Würstchen!','Tsypa Tsypa!','Nu Dimoooon!']),2200);
+
+      const inner=$q('footer .max-w-4xl');
+      const w=document.createElement('div'); w.className='pz-el'; w.style.marginTop='20px';
+      w.innerHTML=`<button class="pz-bigbtn">Депортировать турков</button><div class="pz-cnt" style="margin-top:8px;font-size:13px;color:#ffb066;min-height:20px">0</div>`;
+      inner.appendChild(w);
+      let n=0; const cnt=w.querySelector('.pz-cnt');
+      w.querySelector('button').onclick=()=>{
+        n-=1; cnt.textContent=`${n}`;
+        if(n===-10) showToast('Стало меньше донеров');
+        if(n===-20) showToast('Теперь немецкий — самый разговариваемый язык в Германии');
+      };
+    }
+
+    function egor(){
+      const foot=$q('footer');
+      i18n(foot,IT_HE_FOOTER,[]);
+      make('','pz-tri');
+      const face=make(`<div class="pz-btn"><svg viewBox="0 0 70 70" width="64" height="64"><rect x="6" y="6" width="58" height="58" rx="6" fill="#f2c9a5" stroke="#8a5a2b" stroke-width="3"/><rect x="12" y="29" width="46" height="13" rx="3" fill="#111"/><path d="M24,53 Q35,60 46,53" stroke="#7a2b12" stroke-width="3" fill="none"/></svg></div><div class="pz-cap">MORGENSHTERN</div>`,'pz-bl',foot);
+      face.querySelector('.pz-btn').onclick=()=>say(face,pick(['אדמינים מביאים לך מזל','תתרום לישראל','חינם ישראל 666','נתניהו קדימה']),2400);
+
+      const faq=$q('#faq'); faq.style.position='relative';
+      const bars=`<svg viewBox="0 0 120 90"><polygon points="10,56 50,56 58,76 2,76" fill="url(#goldBase)"/><polygon points="36,32 76,32 84,52 28,52" fill="url(#goldBase)"/></svg>`;
+      const basin=`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="30" rx="50" ry="13" fill="#b8cadb"/><path d="M10,30 Q16,80 60,84 Q104,80 110,30 Z" fill="#6f8fb0"/></svg>`;
+      make(bars,'pz-side l',faq); make(basin,'pz-side r',faq);
+      const row=make(`<div style="width:90px">${bars}</div><div style="width:90px">${basin}</div>`,'pz-row',faq);
+      faq.insertBefore(row,$q('#faqAccordion'));
+
+      const pz=make(`<div class="pz-btn" style="font-size:54px;line-height:1">🍕</div>`,'pz-fr');
+      pz.querySelector('.pz-btn').onclick=()=>{say(pz,pick(['Как ты можешь не любить мой сыр? Ты точно не внук деда Наварро!','Benito, Benito avanti!']),3400);rain(['🍕','🍝','🇮🇹'],8);};
+    }
+
+    function kirill(){
+      const foot=$q('footer');
+      const kb=make(`<div class="pz-btn"><svg class="pz-kb" viewBox="0 0 80 80" width="64" height="64"><circle cx="40" cy="42" r="32" fill="#e9a23b" stroke="#a86417" stroke-width="3"/><circle cx="29" cy="40" r="4.5" fill="#fff"/><circle cx="51" cy="40" r="4.5" fill="#fff"/><circle cx="30" cy="41" r="2.2" fill="#222"/><circle cx="52" cy="41" r="2.2" fill="#222"/><path d="M30,57 Q40,50 50,57" stroke="#7a3b0a" stroke-width="2.5" fill="none"/></svg></div><div class="pz-cap">Колобок</div>`,'pz-bl',foot);
+      kb.querySelector('.pz-btn').onclick=()=>{
+        const s=kb.querySelector('.pz-kb'); s.classList.remove('pz-roll'); void s.getBoundingClientRect(); s.classList.add('pz-roll');
+        say(kb,'Как ты мог меня променять?!',2800);
+      };
+      const as=make(`<div class="pz-btn" style="font-size:54px">🧝‍♀️</div><div class="pz-cap">Астольфо</div><div class="pz-bounce">👇</div>`,'pz-ic');
+      const faq=$q('#faq'); faq.insertBefore(as,$q('#faqAccordion'));
+      let ac=0;
+      as.querySelector('.pz-btn').onclick=()=>{
+        ac++;
+        if(ac>=10){ac=0;say(as,'Астольфо это понравилось 💗',3500);showToast('Астольфо это понравилось 💗');}
+        else say(as,`${ac}/10`,900);
+      };
+    }
+
+    function danya(){
+      const ring=`<circle cx="60" cy="60" r="49" fill="none" stroke="url(#goldBase)" stroke-width="6"/>`;
+      const emblem=(Math.random()<.5?'<circle cx="60" cy="60" r="44" fill="#c4122c"/>':'<circle cx="60" cy="60" r="44" fill="#ff9d00"/>')+ring;
+      const q=document.querySelectorAll('.crown-card')[1];
+      if(q){ const g=q.querySelector('.crown-glow'); crownSave={el:g,html:g.innerHTML}; g.innerHTML=`<svg viewBox="0 0 120 120" class="w-full h-full">${emblem}</svg>`; }
+      if(typeof window.renderGrid==='function') window.renderGrid();
+      if(typeof window.updateCarousel==='function') window.updateCarousel();
+    }
+
+    window.applyPersona=function(u){
+      if(window.__pzObs){window.__pzObs.disconnect();window.__pzObs=null;}
+      while(undo.length){ try{ undo.pop()(); }catch(e){} }
+      if(crownSave){ crownSave.el.innerHTML=crownSave.html; crownSave=null; }
+      if(btcTimer){clearInterval(btcTimer);btcTimer=null;}
+      document.documentElement.lang='ru';
+      document.querySelectorAll('.pz-el').forEach(e=>e.remove());
+      const f={dimon,mike,egor,kirill,danya}[u && u.id];
+      if(f) f();
+      if(typeof window.renderGrid==='function') window.renderGrid();
+    };
+  })();
+  </script>
+
 <script>
 /* ================== НАСТРОЙКИ SUPABASE ==================
    Берутся в Supabase: Project Settings → API
@@ -517,6 +779,30 @@ let currentUser = null;
 let carouselIdx = 0;
 let proposals = [];
 let cloudOnline = false;
+
+/* ================== ПЕРСОНАЛИЗАЦИЯ: включить / выключить ================== */
+const personaKey = id => 'fsn_slay_persona_2026_' + id;
+function isPersonaOn(){
+  if(!currentUser) return false;
+  try{ return localStorage.getItem(personaKey(currentUser.id)) !== '0'; }catch(e){ return true; }
+}
+function syncPersona(){
+  const on = isPersonaOn();
+  if(typeof window.applyPersona === 'function') window.applyPersona(on ? currentUser : null);
+  document.querySelectorAll('.pz-toggle').forEach(b => {
+    b.dataset.on = on ? '1' : '0';
+    b.style.visibility = currentUser ? 'visible' : 'hidden';
+    b.setAttribute('aria-pressed', String(on));
+    const l = b.querySelector('.pz-state'); if(l) l.textContent = on ? 'ВКЛ' : 'ВЫКЛ';
+  });
+}
+document.querySelectorAll('.pz-toggle').forEach(b => b.onclick = () => {
+  if(!currentUser) return;
+  const next = !isPersonaOn();
+  try{ localStorage.setItem(personaKey(currentUser.id), next ? '1' : '0'); }catch(e){}
+  syncPersona();
+  showToast(next ? 'Персонализация включена' : 'Персонализация выключена');
+});
 
 const $ = id => document.getElementById(id);
 const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -641,6 +927,7 @@ function applyUser(user){
   $('openAdminBtn').classList.toggle('hidden', !user.isAdmin);
   $('mobileAdminBtn').classList.toggle('hidden', !user.isAdmin);
   renderProposals();
+  syncPersona();
 }
 
 $('loginForm').addEventListener('submit', e => {
@@ -665,6 +952,7 @@ function doLogout(){
   $('loginModal').classList.remove('hidden');
   renderLoginCards();
   renderProposals();
+  syncPersona();
 }
 $('authActionBtn').onclick = doLogout;
 $('mobileLogoutBtn').onclick = () => { $('mobileMenu').classList.add('hidden'); doLogout(); };
@@ -815,6 +1103,7 @@ renderFaq();
 
 const savedId = localStorage.getItem(KEY_USER);
 if(savedId){ const f = USERS.find(u => u.id === savedId); if(f) applyUser(f); }
+syncPersona();
 
 fetchProposals();
 setInterval(() => fetchProposals(true), 15000);   // автообновление у всех раз в 15 сек
