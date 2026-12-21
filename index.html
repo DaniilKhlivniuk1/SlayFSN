@@ -762,11 +762,11 @@ const SB_KEY = "sb_publishable_76H_mqgajWaYstdv2VX5xA_dcajcjca";
 const SB_TABLE = "proposals";
 
 const USERS = [
-  { id:'danya',  name:'Даня',   pass:'2282077',  icon:'👑', tagline:'Организатор • Админ FSN',        isAdmin:true,  accent:'#ffaa00' },
-  { id:'dimon',  name:'Димон',  pass:'67426742', icon:'🔥', tagline:'Легенда FSN • Выпуск 2026',      isAdmin:false, accent:'#ff5500' },
-  { id:'mike',   name:'Майк',   pass:'1871488',  icon:'⚡', tagline:'Главный по завозам FSN',         isAdmin:false, accent:'#ff7700' },
-  { id:'egor',   name:'Егор',   pass:'1488666',  icon:'💎', tagline:'Эксперт премии FSN',             isAdmin:false, accent:'#ff8c42' },
-  { id:'kirill', name:'Кирилл', pass:'200300',   icon:'🎯', tagline:'VIP-кристалл FSN',               isAdmin:false, accent:'#ff4433' }
+  { id:'danya',  name:'Даня',   pass:'2282077',  icon:'👑', tagline:'',        isAdmin:true,  accent:'#ffaa00' },
+  { id:'dimon',  name:'Димон',  pass:'67426742', icon:'🔥', tagline:'',      isAdmin:false, accent:'#ff5500' },
+  { id:'mike',   name:'Майк',   pass:'1871488',  icon:'⚡', tagline:'',         isAdmin:false, accent:'#ff7700' },
+  { id:'egor',   name:'Егор',   pass:'1488666',  icon:'💎', tagline:'',             isAdmin:false, accent:'#ff8c42' },
+  { id:'kirill', name:'Кирилл', pass:'200300',   icon:'🎯', tagline:'',               isAdmin:false, accent:'#ff4433' }
 ];
 
 const _R='fill="url(#rubyCrystal)" stroke="#ffd280" stroke-width="1.2" stroke-linejoin="round"';
@@ -998,7 +998,7 @@ function applyUser(user){
   $('headerUserInfo').classList.add('flex');
   $('mobileUserLabel').textContent = `${user.icon} ${user.name}`;
   $('heroUserEmoji').textContent = user.icon;
-  $('heroUserText').textContent = `${user.name} • ${user.tagline}`;
+  $('heroUserText').textContent = user.tagline ? `${user.name} • ${user.tagline}` : user.name;
   $('openAdminBtn').classList.toggle('hidden', !user.isAdmin);
   $('mobileAdminBtn').classList.toggle('hidden', !user.isAdmin);
   renderProposals();
