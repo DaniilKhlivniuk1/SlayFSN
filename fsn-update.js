@@ -37,6 +37,8 @@ st.textContent=`
 .vc.sel .vc-ck{display:flex}
 .vc-nm{margin-top:8px;font-family:'Russo One','Orbitron',sans-serif;letter-spacing:.05em;font-size:13px;color:#ffc88a}
 .vc.sel .vc-nm{color:#fff}
+.pz-reset{border:1px solid rgba(255,140,40,.6);background:rgba(40,14,4,.75);color:#ffd9b0;border-radius:10px;cursor:pointer}
+.pz-reset:hover{box-shadow:0 0 14px rgba(255,100,0,.45)}
 .vc-sub{font-size:11px;color:rgba(255,220,180,.65);margin-top:2px}
 .vm-grid.works{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .vc-ph.w{aspect-ratio:1/1;background:#000}
@@ -292,6 +294,40 @@ if(typeof window.syncPersona==='function'){
   const _sp=window.syncPersona;
   window.syncPersona=function(){ const r=_sp.apply(this,arguments); refreshAll(); return r; };
 }
+
+/* ---------- кнопка «Сбросить голоса» рядом с персонализацией ---------- */
+document.querySelectorAll('.pz-toggle').forEach(t=>{
+  const mob=t.classList.contains('md:hidden');
+  const b=document.createElement('button'); b.type='button';
+  b.className='pz-reset '+(mob?'md:hidden w-10 h-10 flex flex-col items-center justify-center leading-none':'px-2.5 py-1 text-[10px] uppercase tracking-widest font-bold');
+  b.title='Сбросить голоса'; b.setAttribute('aria-label','Сбросить голоса');
+  b.style.visibility='hidden';
+  const label=mob?'<span class="text-base">🗑️</span><span class="text-[8px] tracking-wider mt-0.5">СБРОС</span>':'🗑️ Сбросить голоса';
+  const ask=mob?'<span class="text-base">❓</span><span class="text-[8px] tracking-wider mt-0.5">ТОЧНО?</span>':'❓ Точно сбросить?';
+  b.innerHTML=label;
+  let armed=null;
+  b.onclick=()=>{
+    if(!(typeof currentUser!=='undefined'&&currentUser)) return;
+    if(!armed){
+      b.innerHTML=ask;
+      armed=setTimeout(()=>{ armed=null; b.innerHTML=label; },3000);
+      return;
+    }
+    clearTimeout(armed); armed=null; b.innerHTML=label;
+    try{ localStorage.removeItem(pkey()); }catch(e){}
+    closeVote(); refreshAll();
+    if(typeof showToast==='function') showToast('Голоса сброшены, можно голосовать заново');
+  };
+  t.insertAdjacentElement('afterend',b);
+});
+function syncReset(){
+  const ok=typeof currentUser!=='undefined'&&currentUser;
+  document.querySelectorAll('.pz-reset').forEach(b=>b.style.visibility=ok?'visible':'hidden');
+}
+{ const _sp2=window.syncPersona;
+  if(typeof _sp2==='function') window.syncPersona=function(){ const r=_sp2.apply(this,arguments); syncReset(); return r; }; }
+syncReset();
+
 refreshAll();
 }
 if(document.readyState==='complete') boot(); else window.addEventListener('load',boot);
