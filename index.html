@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+  <script src="fsn-update.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FSN SLAY 2026 — Главная премия года</title>
@@ -1205,6 +1206,7 @@ fetchProposals();
 setInterval(() => fetchProposals(true), 15000);   // автообновление у всех раз в 15 сек
 document.addEventListener('visibilitychange', () => { if(!document.hidden) fetchProposals(true); });
 </script>
+
 </body>
 </html>
  
