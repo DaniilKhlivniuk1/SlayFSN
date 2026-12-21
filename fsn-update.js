@@ -5,6 +5,7 @@
 (function(){
 function boot(){
 if(window.__fsnVote) return; window.__fsnVote=true;
+console.log('fsn-update v20261221b: кнопка сброса голосов подключена');
 
 const NI=n=>typeof nomIcon==='function'?nomIcon(n):n.icon;
 /* фото королев и работ Арт магистра */
