@@ -405,6 +405,13 @@ if(cd && !document.getElementById('carouselVoteBtn')){
   cd.insertAdjacentElement('afterend',w);
   w.querySelector('button').onclick=()=>openVote(CAROUSEL_NOMS[carouselIdx]);
 }
+let voteBtn=document.getElementById('carouselVoteBtn');
+if(!voteBtn){
+ voteBtn=document.createElement('button');
+ voteBtn.id='carouselVoteBtn'; voteBtn.className='gem-btn big';voteBtn.textContent='Проголосовать';
+ document.getElementById('carouselDesc').after(voteBtn);
+}
+voteBtn.onclick=()=>openVote(CAROUSEL_NOMS[carouselIdx]);
 
 /* ---------- кнопки под Шефом и Королевой ---------- */
 document.querySelectorAll('.crown-card').forEach((card,i)=>{
@@ -473,5 +480,6 @@ syncReset();
 refreshAll();
 }
 if(document.readyState==='complete') boot(); else window.addEventListener('load',boot);
+window.fsnBoot20261222f=boot;
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot,{once:true}); else boot();
 })();
