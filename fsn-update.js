@@ -339,6 +339,7 @@ function openVote(nom){
       <button type="button" id="vmClose" class="w-9 h-9 rounded-xl border border-orange-500/40 text-orange-300 hover:bg-orange-500/20 cursor-pointer" style="flex:none">✕</button>
     </div>
     <div style="text-align:center;margin-bottom:16px"><span style="display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,140,40,.5);background:rgba(60,20,4,.7);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#ffc88a;font-weight:700">Предпросмотр · голоса пока не засчитываются</span></div>
+    <div style="text-align:center;margin-bottom:16px"><span style="display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,140,40,.5);background:rgba(60,20,4,.7);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#ffc88a;font-weight:700">Предварительный выбор · голоса не засчитываются</span></div>
     ${cands}
     <div id="vmNote" style="min-height:22px;text-align:center;margin-top:18px;font-size:13px;font-weight:600;color:#ffc88a"></div>
     ${list.length?`<div style="text-align:center;margin-top:6px"><button type="button" id="vmGo" class="gem-btn big">Проголосовать</button></div>`:''}
@@ -378,6 +379,8 @@ window.openVote=openVote;
 /* ---------- сетка номинаций (с кнопкой) ---------- */
 window.renderGrid=function(){
   const grid=document.getElementById('nominationsGrid'); grid.innerHTML='';
+  const grid=document.getElementById('nominationsGrid'); grid.innerHTML='';
+  document.getElementById('voteCount').textContent='Выбрано '+NOMINATIONS.filter(pickOf).length+' из '+NOMINATIONS.length;
   NOMINATIONS.forEach((nom,idx)=>{
     const card=document.createElement('div');
     card.className='nom-grid-card flex flex-col items-center text-center p-4 sm:p-5 rounded-2xl cursor-pointer group';
@@ -411,10 +414,18 @@ document.querySelectorAll('.crown-card').forEach((card,i)=>{
   card.appendChild(b);
 });
 
+const mainIcon=document.getElementById('carouselMainIcon');
+mainIcon.onclick=()=>{const n=CAROUSEL_NOMS[carouselIdx];if(NI(n)!=='lemon'||pickOf(n))openVote(n)};
 const _uc=window.updateCarousel;
 window.updateCarousel=function(){
   _uc.apply(this,arguments);
   const n=CAROUSEL_NOMS[carouselIdx];
+  mainIcon.style.cursor='pointer';
+  const len=CAROUSEL_NOMS.length;
+  for(const [id,offset] of [['carouselPrevPreview',-1],['carouselNextPreview',1]]){
+    const item=CAROUSEL_NOMS[(carouselIdx+offset+len)%len];
+    if(pickOf(item))document.getElementById(id).innerHTML=iconHTML(item);
+  }
   if(n && pickOf(n)) document.getElementById('carouselMainIcon').innerHTML=iconHTML(n);
 };
 if(typeof window.applyPersona==='function'){
@@ -462,4 +473,5 @@ syncReset();
 refreshAll();
 }
 if(document.readyState==='complete') boot(); else window.addEventListener('load',boot);
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot,{once:true}); else boot();
 })();
