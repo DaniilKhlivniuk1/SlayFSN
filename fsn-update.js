@@ -5,7 +5,7 @@
 (function(){
 function boot(){
 if(window.__fsnVote) return; window.__fsnVote=true;
-console.log('fsn-update v20261227b: кнопка сброса голосов подключена');
+console.log('fsn-update v20261227c: кнопка сброса голосов подключена');
 
 const NI=n=>typeof nomIcon==='function'?nomIcon(n):n.icon;
 /* фото королев и работ Арт магистра */
@@ -63,6 +63,52 @@ st.textContent=`
 `;
 document.head.appendChild(st);
 
+
+/* ---------- адаптив и производительность для телефонов ---------- */
+{ const st=document.createElement('style'); st.id='fsn-mobile'; st.textContent=`
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{-webkit-tap-highlight-color:transparent}
+button,a,.vc,.crown-card{touch-action:manipulation}
+#voteModal,#confirmModal,.rs-ov{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media (max-width:767px){
+  *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  header.sticky{background:rgba(0,0,0,.96)!important}
+  .hero-capsule{background:rgba(20,8,4,.82)!important}
+  .floating-ticket-btn{background:rgba(14,7,4,.96)!important}
+  [class*="drop-shadow"],.crown-glow,.pick-ph{filter:none!important}
+  .float-slow,.float-slow-delayed{animation:none!important}
+  .ember{box-shadow:none!important}
+  .ember:nth-child(n+9){display:none}
+  .obsidian-card,.nom-grid-card,.cf-card{box-shadow:0 0 14px rgba(255,90,0,.16)!important}
+  .nom-grid-card{content-visibility:auto;contain-intrinsic-size:auto 230px}
+  footer,#faq{content-visibility:auto;contain-intrinsic-size:auto 700px}
+  body{overflow-x:hidden}
+  img,svg,video,canvas{max-width:100%}
+  #voteModal{padding:8px!important}
+  #voteModal .obsidian-card{padding:14px!important;border-radius:20px!important}
+  .vm-grid,.vm-grid.works{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .vc{min-height:44px}
+  .vc:hover .vc-ph{transform:none}
+  #vmGo{position:sticky;bottom:10px;z-index:5;min-width:0!important;width:100%;max-width:340px}
+  .gem-btn.big{padding:15px 46px;font-size:14px;min-width:0}
+  .cf-card{padding:52px 16px 66px!important}
+  #confirmModal{padding:10px!important}
+  #toast{bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;font-size:13px}
+  .rs-card{padding:14px}
+  .rs-row{flex-wrap:wrap}
+  .rs-nm{flex:1 1 55%}
+  .rs-bar{flex:1 1 100%;order:3}
+  .rs-who{flex-basis:100%;margin:0;order:4}
+  .jk-none{display:none}
+}
+@media (hover:none){
+  .crown-card:hover .crown-glow{transform:none;filter:none}
+  .vc:hover .vc-ph{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+`; document.head.appendChild(st); }
 /* ---------- новые иконки ---------- */
 _ICONS.fail=`<circle cx="60" cy="54" r="38" ${_R}/><circle cx="60" cy="54" r="38" fill="url(#amberFacet)" opacity=".3"/><path d="M60,16 L54,34 L65,44 L56,60" stroke="#fff4bf" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M36,38 L52,52 M52,38 L36,52 M68,38 L84,52 M84,38 L68,52" stroke="#2b0301" stroke-width="5" stroke-linecap="round"/><path d="M38,78 Q49,66 60,78 T82,78" stroke="#2b0301" stroke-width="5" fill="none" stroke-linecap="round"/>`;
 const _sw=`<rect x="55" y="4" width="10" height="74" rx="3" ${_A}/><polygon points="55,4 65,4 60,-8" fill="#fff6c4" stroke="#ffe099" stroke-width="1"/><rect x="40" y="76" width="40" height="8" rx="3" ${_G}/><rect x="56" y="84" width="8" height="22" rx="3" ${_D}/>`;
@@ -276,7 +322,7 @@ function openVote(nom){
   const o=document.createElement('div'); o.id='voteModal';
   o.style.cssText='position:fixed;inset:0;z-index:75;background:rgba(0,0,0,.9);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;backdrop-filter:blur(6px)';
   const card=(p,i)=>{
-    const im=p.img?`<img class="m" src="${p.img}" alt="">${p.imgAlt?`<img class="a" src="${p.imgAlt}" alt="">`:''}`:`<span>${p.emoji||'👑'}</span>`;
+    const im=p.img?`<img class="m" decoding="async" loading="lazy" src="${p.img}" alt="">${p.imgAlt?`<img class="a" decoding="async" loading="lazy" src="${p.imgAlt}" alt="">`:''}`:`<span>${p.emoji||'👑'}</span>`;
     return `<button type="button" class="vc" data-i="${i}"><div class="vc-ph${p.img?'':' ph'}${p.imgAlt?' alt':''}${p.work?' w':''}">${im}${p.work&&p.img?`<span class="vc-zm" data-zoom="${i}">${p.vid?'▶':'🔍'}</span>`:''}<span class="vc-ck">✓</span></div><div class="vc-nm">${p.name}</div>${p.sub?`<div class="vc-sub">${p.sub}</div>`:''}</button>`;
   };
   const cands=list.length?`<div class="vm-grid${list.some(p=>p.work)?' works':''}">${list.map(card).join('')}</div>`
@@ -289,7 +335,6 @@ function openVote(nom){
       </div>
       <button type="button" id="vmClose" class="w-9 h-9 rounded-xl border border-orange-500/40 text-orange-300 hover:bg-orange-500/20 cursor-pointer" style="flex:none">✕</button>
     </div>
-    <div style="text-align:center;margin-bottom:16px"><span style="display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,140,40,.5);background:rgba(60,20,4,.7);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#ffc88a;font-weight:700">Предпросмотр · голоса пока не засчитываются</span></div>
     ${cands}
     <div id="vmNote" style="min-height:22px;text-align:center;margin-top:18px;font-size:13px;font-weight:600;color:#ffc88a"></div>
     ${list.length?`<div style="text-align:center;margin-top:6px"><button type="button" id="vmGo" class="gem-btn big">Проголосовать</button></div>`:''}
