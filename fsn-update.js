@@ -5,7 +5,7 @@
 (function(){
 function boot(){
 if(window.__fsnVote) return; window.__fsnVote=true;
-console.log('fsn-update v20261227a: кнопка сброса голосов подключена');
+console.log('fsn-update v20261227b: кнопка сброса голосов подключена');
 
 const NI=n=>typeof nomIcon==='function'?nomIcon(n):n.icon;
 /* фото королев и работ Арт магистра */
@@ -141,7 +141,7 @@ const CANDS={
   'Рейджбайтер года':ALL,
   'Конфликтёр года':['mike','dimon'],
   'Завозность года':ALL,
-  'Антизавозник года':['mike','dimon'],
+  'Антизавозник года':['mike','dimon','kirill'],
   'Рейджбайтоустойчивость года':ALL,
   'Проект года':PROJ,
   'Фейл года':FAIL,
